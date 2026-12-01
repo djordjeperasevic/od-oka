@@ -569,7 +569,7 @@ begin
 end $$;
 
 -- prava: funkcije samo za anon/authenticated, interne zaključane
-revoke execute on all functions in schema public from public;
+revoke execute on all functions in schema public from public, anon, authenticated;
 grant execute on function public.me(), public.get_day(date), public.get_reveal(uuid), public.submit_answer(uuid, numeric),
   public.day_summary(date), public.leaderboard(text), public.pearls(date), public.react(uuid, text),
   public.archive_month(int, int), public.my_stats(), public.update_profile(text, boolean, boolean),
