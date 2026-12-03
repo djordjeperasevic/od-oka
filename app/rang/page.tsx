@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useState } from 'react';
-import { ErrorBox, Icon, Loading, Logo } from '@/components/ui';
+import { ErrorBox, Icon, Loading, Logo, MenuButton } from '@/components/ui';
 import { EMOJIS, PEARL_KINDS, pick, type EmojiKey } from '@/lib/content';
 import { shortDate } from '@/lib/date';
 import { fmt, fmtShort } from '@/lib/format';
@@ -20,7 +20,7 @@ export default function Rang() {
 
   return (
     <div className="stack grow" style={{ padding: '12px 20px 24px' }}>
-      <header className="hdr"><Logo ink="#1D1F24" pupil="var(--accent)" /><span className="small mute" style={{ fontWeight: 600 }}>{me ? `#${me.day_number} · ${shortDate(me.today)}` : ''}</span></header>
+      <header className="hdr"><Logo ink="#1D1F24" pupil="var(--accent)" /><div style={{ display: 'flex', alignItems: 'center', gap: 4 }}><span className="small mute" style={{ fontWeight: 600 }}>{me ? `#${me.day_number} · ${shortDate(me.today)}` : ''}</span><MenuButton ink="#1D1F24" /></div></header>
       <h1 className="display" style={{ margin: '10px 0 0', fontSize: 30, letterSpacing: -.6 }}>Rang lista</h1>
       <div className="tabs" style={{ marginTop: 10 }} role="tablist">
         <button role="tab" aria-selected={scope === 'today'} className={'tab' + (scope === 'today' ? ' on' : '')} onClick={() => setScope('today')}>Danas</button>
