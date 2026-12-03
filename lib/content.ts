@@ -5,7 +5,7 @@ export type Tier = 0 | 1 | 2 | 3;
 export const TIERS = [
   { name: 'Pogodak', stamp: 'Pogodak!', range: 'promašaj do 1,5×', color: '#2E7D4F', dot: '#2E7D4F', banner: '#2E7D4F', ink: '#FFFDF8' },
   { name: 'Tu negde', stamp: 'Tu negde!', range: 'od 1,5× do 3×', color: '#E6B325', dot: '#E6B325', banner: '#F3C64B', ink: '#1D1F24' },
-  { name: 'Vozač GSP-a', stamp: 'Vozač GSP-a!', range: 'od 3× do 10×', color: '#E07B2A', dot: '#E07B2A', banner: '#E07B2A', ink: '#1D1F24' },
+  { name: 'Promašio stanicu', stamp: 'Promašio stanicu!', range: 'od 3× do 10×', color: '#E07B2A', dot: '#E07B2A', banner: '#E07B2A', ink: '#1D1F24' },
   { name: 'Ode u Surčin', stamp: 'Ode u Surčin!', range: 'preko 10×', color: '#C4401F', dot: '#C4401F', banner: '#C4401F', ink: '#FFFDF8' },
 ] as const;
 
@@ -19,14 +19,14 @@ export function tierOf(factor: number): Tier {
 export const QUESTION_JOKES: string[][] = [
   ['Ti si ovo izmerio, ne procenio.', 'Ajnštajn iz komšiluka.', 'Pogodio kao baba brašno — bez vage.', 'Kao da si brojao jedan po jedan.', 'Oko sokolovo.'],
   ['Nije pogodak, ali bi te baba pohvalila.', 'Za majstora — dovoljno precizno.', 'Kao kad kažeš „stižem za pet minuta” i stigneš za deset.', 'Na pijaci bi ti ovo priznali.', "Blizu, al' nema cigare."],
-  ['Promašio kao vozač GSP-a red vožnje.', 'Kao kad majstor kaže: gotovo do petka.', 'Pravac dobar, adresa pogrešna.', 'Kao 26-ica: stiže, ali ne kad treba.', 'Ni navigacija ne bi ovo spasla.'],
+  ['Zadremao si u busu i produžio par stanica.', 'Kao kad majstor kaže: gotovo do petka.', 'Pravac dobar, adresa pogrešna.', 'Kao bus u špicu: stiže, ali ne kad treba.', 'Ni navigacija ne bi ovo spasla.'],
   ['Ovo nije procena, ovo je želja.', 'Pogrešan red veličine, pravi entuzijazam.', 'Krenuo si peške, završio u avionu.', 'Ovaj odgovor ide pravo u bisere dana.', 'Hrabro. Netačno, ali hrabro.'],
 ];
 
 export const DAY_TITLES = [
   'Pogodio od oka, kao da si merio',
   'Tu negde, sasvim pristojno',
-  'Promašio kao vozač GSP-a red vožnje',
+  'Promašio stanicu, ali si u pravom autobusu',
   'Ode u Surčin, pravo na pistu',
 ];
 

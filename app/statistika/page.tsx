@@ -40,7 +40,7 @@ export default function Statistika() {
             <p className="h2">Tvoje ocene</p>
             <div className="card stack" style={{ gap: 10, padding: '12px 16px' }}>
               {TIERS.map((t, i) => (
-                <div key={t.name} style={{ display: 'grid', gridTemplateColumns: '96px 1fr 28px', alignItems: 'center', gap: 10, fontSize: 14 }}>
+                <div key={t.name} style={{ display: 'grid', gridTemplateColumns: '128px 1fr 28px', alignItems: 'center', gap: 10, fontSize: 14 }}>
                   <span style={{ fontWeight: 700 }}>{t.name}</span>
                   <span style={{ height: 12, borderRadius: 6, background: 'var(--paper)' }}><span className="growX" style={{ display: 'block', height: 12, width: `${(s.tiers[i] / maxTier) * 100}%`, borderRadius: 6, background: t.dot, animationDelay: `${i * 80}ms` }} /></span>
                   <span style={{ textAlign: 'right', fontWeight: 700 }}>{s.tiers[i]}</span>
