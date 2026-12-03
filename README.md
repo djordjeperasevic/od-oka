@@ -27,7 +27,8 @@ Bez Supabase ključeva sajt radi u **demo režimu**: sve se čuva u pregledaču,
 ### 2. Prijava (Authentication)
 - **Sign In / Providers → Anonymous sign-ins: uključi.** Bez ovoga igra ne radi bez naloga.
 - **Email:** uključen. U *Email → OTP Expiration* stavi `900` (15 minuta, kako piše u dizajnu).
-- **Google** i **Apple:** uključi i unesi Client ID / Secret (uputstva su u Supabase-u pored svakog dobavljača).
+- **Google:** uključi i unesi Client ID / Secret.
+- **Apple:** za sada isključen (traži Apple Developer nalog, 99 USD godišnje). Kad ga podesiš u Supabase-u, u `app/prijava/page.tsx` stavi `APPLE_ENABLED = true`.
 - **URL Configuration:** *Site URL* = tvoj domen (npr. `https://odoka.rs`), a u *Redirect URLs* dodaj `https://odoka.rs/**` i `http://localhost:3000/**`.
 - **Email Templates:** *Magic Link* i *Confirm signup* → nalepi `supabase/templates/*.html`, naslov „Tvoj link za Od oka”.
 - **Preporuka:** *Attack Protection → CAPTCHA* (Cloudflare Turnstile), jer anonimne prijave mogu da se zloupotrebe.

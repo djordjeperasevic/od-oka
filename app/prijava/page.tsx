@@ -5,6 +5,9 @@ import { useEffect, useState } from 'react';
 import { Banner, Eye, HeaderClose, Icon } from '@/components/ui';
 import { useApp } from '@/lib/store';
 
+// Apple prijava traži Apple Developer nalog (99 USD godišnje). Uključi kad bude podešena u Supabase-u.
+const APPLE_ENABLED = false;
+
 export default function Prijava() {
   const { api, me, toast, refresh } = useApp();
   const router = useRouter();
@@ -39,7 +42,7 @@ export default function Prijava() {
       </Banner>
       <div className="stack" style={{ gap: 10, margin: '20px 20px 0' }}>
         <button onClick={() => oauth('google')} className="btn" style={{ height: 52, border: '2px solid var(--ink)', background: 'var(--card)', color: 'var(--ink)', fontFamily: 'var(--body)', fontWeight: 700, fontSize: 16 }}><Icon.google />Nastavi preko Google-a</button>
-        <button onClick={() => oauth('apple')} className="btn" style={{ height: 52, border: '2px solid var(--ink)', background: 'var(--ink)', color: 'var(--card)', fontFamily: 'var(--body)', fontWeight: 700, fontSize: 16 }}><Icon.apple />Nastavi preko Apple-a</button>
+        {APPLE_ENABLED && <button onClick={() => oauth('apple')} className="btn" style={{ height: 52, border: '2px solid var(--ink)', background: 'var(--ink)', color: 'var(--card)', fontFamily: 'var(--body)', fontWeight: 700, fontSize: 16 }}><Icon.apple />Nastavi preko Apple-a</button>}
       </div>
       <div className="mute" style={{ display: 'flex', alignItems: 'center', gap: 12, margin: '18px 20px 0', fontSize: 13, fontWeight: 600 }}>
         <span className="grow" style={{ height: 1, background: '#CFC6B6' }} />ili imejlom<span className="grow" style={{ height: 1, background: '#CFC6B6' }} />
