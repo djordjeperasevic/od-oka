@@ -12,6 +12,7 @@ import '@fontsource/jetbrains-mono/500.css';
 import '@fontsource/jetbrains-mono/700.css';
 import './globals.css';
 import { AppProvider } from '@/lib/store';
+import TopTint from '@/components/TopTint';
 
 export const metadata: Metadata = {
   title: 'Od oka — dnevna igra procene',
@@ -26,6 +27,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="sr-Latn">
       <body>
+        <TopTint />
         <AppProvider>
           <div className="app">{children}</div>
         </AppProvider>

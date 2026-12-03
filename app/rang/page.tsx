@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useState } from 'react';
-import { ErrorBox, Icon, Loading, Logo } from '@/components/ui';
+import { Banner, ErrorBox, Icon, Loading, Logo, MenuButton, Rings } from '@/components/ui';
 import { EMOJIS, PEARL_KINDS, pick, type EmojiKey } from '@/lib/content';
 import { shortDate } from '@/lib/date';
 import { fmt, fmtShort } from '@/lib/format';
@@ -20,9 +20,13 @@ export default function Rang() {
 
   return (
     <div className="stack grow" style={{ padding: '12px 20px 24px' }}>
-      <header className="hdr"><Logo ink="#1D1F24" pupil="var(--accent)" /><span className="small mute" style={{ fontWeight: 600 }}>{me ? `#${me.day_number} · ${shortDate(me.today)}` : ''}</span></header>
-      <h1 className="display" style={{ margin: '10px 0 0', fontSize: 30, letterSpacing: -.6 }}>Rang lista</h1>
-      <div className="tabs" style={{ marginTop: 10 }} role="tablist">
+      <Banner bg="var(--yellow)" ink="#1D1F24" style={{ margin: '-12px -20px 0', paddingBottom: 22 }}>
+        <Rings color="#1D1F24" style={{ right: -90, top: 10 }} />
+        <header className="hdr"><Logo ink="#1D1F24" pupil="var(--accent)" /><div style={{ display: 'flex', alignItems: 'center', gap: 4 }}><span style={{ fontSize: 13, fontWeight: 700 }}>{me ? `#${me.day_number} · ${shortDate(me.today)}` : ''}</span><MenuButton ink="#1D1F24" /></div></header>
+        <h1 className="h1">Rang lista</h1>
+        <p className="lead" style={{ marginTop: 8 }}>Ko je danas najbolje procenio od oka, i čiji su promašaji ušli u bisere.</p>
+      </Banner>
+      <div className="tabs" style={{ marginTop: 16 }} role="tablist">
         <button role="tab" aria-selected={scope === 'today'} className={'tab' + (scope === 'today' ? ' on' : '')} onClick={() => setScope('today')}>Danas</button>
         <button role="tab" aria-selected={scope === 'week'} className={'tab' + (scope === 'week' ? ' on' : '')} onClick={() => setScope('week')}>Nedelja</button>
         <Link href={firstLeague ? `/liga/?id=${firstLeague.id}` : '/lige/'} className="tab" style={{ flex: 1.2 }}>

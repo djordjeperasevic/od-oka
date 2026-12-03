@@ -78,6 +78,11 @@ export function Banner({ bg, ink = '#FFFDF8', children, style, className }: { bg
   return <div className={'banner ' + (className ?? '')} style={{ background: bg, color: ink, ...style }}>{children}</div>;
 }
 
+/** Dugme sa tri linije: vodi na meni */
+export function MenuButton({ ink = '#FFFDF8', edge = true }: { ink?: string; edge?: boolean }) {
+  return <Link href="/meni/" aria-label="Meni" className={'iconbtn' + (edge ? ' edge-r' : '')}><Icon.menu color={ink} /></Link>;
+}
+
 /** Standardno zaglavlje: logo levo, X desno */
 export function HeaderClose({ ink = '#FFFDF8', pupil = '#F3C64B', href = '/' }: { ink?: string; pupil?: string; href?: string }) {
   return (

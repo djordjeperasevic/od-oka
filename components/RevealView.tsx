@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { TIERS, QUESTION_JOKES, missSentence, pick } from '@/lib/content';
 import { fmt, fmtShort } from '@/lib/format';
 import type { Reveal } from '@/lib/api/types';
-import { Icon, Logo } from './ui';
+import { Icon, Logo, MenuButton } from './ui';
 import { Progress } from './QuestionView';
 
 export function useCountUp(target: number, ms = 900, delay = 250) {
@@ -70,7 +70,10 @@ export default function RevealView({ r, seed, isLast, onNext }: { r: Reveal; see
       <div className="banner" style={{ background: t.banner, color: t.ink, paddingBottom: 22 }}>
         <header className="hdr">
           <Logo ink={t.ink} pupil={t.ink === '#1D1F24' ? 'var(--accent)' : '#F3C64B'} />
-          <span style={{ fontSize: 13, fontWeight: 700 }}>{r.is_replay ? 'Repriza · ' : ''}Pitanje {r.position} od 3</span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+            <span style={{ fontSize: 13, fontWeight: 700 }}>{r.is_replay ? 'Repriza · ' : ''}Pitanje {r.position} od 3</span>
+            <MenuButton ink={t.ink} />
+          </div>
         </header>
         <Progress done={r.position} ink={t.ink} dim={dim} />
         <p style={{ margin: '14px 0 0', fontFamily: 'var(--display)', fontWeight: 700, fontSize: 18, lineHeight: 1.2 }}>{r.question}</p>

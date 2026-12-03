@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { Banner, ErrorBox, Icon, Logo } from '@/components/ui';
+import { Banner, ErrorBox, Icon, Logo, MenuButton } from '@/components/ui';
 import { TIERS } from '@/lib/content';
 import { MONTHS, addDays, longDate, weekdayIndex } from '@/lib/date';
 import { useApp, useData } from '@/lib/store';
@@ -27,8 +27,10 @@ export default function Arhiva() {
       <Banner bg="#1D1F24" style={{ paddingBottom: 22 }}>
         <header className="hdr">
           <Logo ink="#FFFDF8" pupil="#F3C64B" />
-          {me?.is_plus ? <span style={{ height: 28, padding: '0 10px', borderRadius: 8, background: 'var(--yellow)', color: 'var(--ink)', fontSize: 12, fontWeight: 800, display: 'flex', alignItems: 'center' }}>Od oka+</span>
-            : <Link href="/" aria-label="Zatvori" className="iconbtn edge-r"><Icon.close color="#FFFDF8" /></Link>}
+          <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+            {me?.is_plus && <span style={{ height: 28, padding: '0 10px', borderRadius: 8, background: 'var(--yellow)', color: 'var(--ink)', fontSize: 12, fontWeight: 800, display: 'flex', alignItems: 'center' }}>Od oka+</span>}
+            <MenuButton />
+          </div>
         </header>
         <h1 className="h1">Arhiva</h1>
         <p className="lead" style={{ marginTop: 8, color: '#E8E2D6' }}>Odigraj svaki dan koji si propustio. Ista tri pitanja kao i tog dana.</p>

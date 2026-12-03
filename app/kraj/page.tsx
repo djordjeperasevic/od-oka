@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useState } from 'react';
-import { Countdown, ErrorBox, Icon, Loading, Logo, Rings } from '@/components/ui';
+import { Countdown, ErrorBox, Icon, Loading, Logo, MenuButton, Rings } from '@/components/ui';
 import { DAY_JOKES, DAY_TITLES, TIERS, pick } from '@/lib/content';
 import { shortDate } from '@/lib/date';
 import { fmt, fmtFactor } from '@/lib/format';
@@ -51,7 +51,10 @@ function Summary({ s, seed }: { s: DaySummary; seed: string }) {
         <Rings color={t.ink} style={{ left: -110, top: 120, opacity: .16 }} />
         <header className="hdr">
           <Logo ink={t.ink} pupil={t.ink === '#1D1F24' ? '#FFFDF8' : '#F3C64B'} />
-          <span style={{ fontSize: 13, fontWeight: 700 }}>#{s.day_number} · {shortDate(s.date)}</span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+            <span style={{ fontSize: 13, fontWeight: 700 }}>#{s.day_number} · {shortDate(s.date)}</span>
+            <MenuButton ink={t.ink} />
+          </div>
         </header>
         <p style={{ margin: '16px 0 0', fontSize: 13, fontWeight: 700, letterSpacing: .3, textTransform: 'uppercase' }}>{s.is_replay ? 'Repriza je gotova' : 'Dan je gotov'} · 3 od 3</p>
         {alone ? (
