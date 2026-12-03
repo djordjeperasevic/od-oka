@@ -34,10 +34,10 @@ Bez Supabase ključeva sajt radi u **demo režimu**: sve se čuva u pregledaču,
 - Za pravo slanje mejlova podesi svoj SMTP (npr. Resend) u *Authentication → SMTP*. Ugrađeni Supabase SMTP šalje samo nekoliko mejlova na sat.
 
 ### 3. Ključevi
-Kopiraj `.env.example` u `.env.local` i upiši vrednosti iz *Project Settings → API*:
+Kopiraj `.env.example` u `.env.local` i upiši vrednosti iz *Project Settings → API Keys* (*Publishable key*, počinje sa `sb_publishable_`):
 ```
 NEXT_PUBLIC_SUPABASE_URL=...
-NEXT_PUBLIC_SUPABASE_ANON_KEY=...
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=...
 ```
 
 ### 4. Objavljivanje (Vercel)

@@ -8,7 +8,7 @@ let _api: Api | null = null;
 export function getApi(): Api {
   if (!_api) {
     const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-    const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+    const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
     _api = url && key ? new SupabaseApi(url, key) : new DemoApi();
   }
   return _api;
