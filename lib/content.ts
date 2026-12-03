@@ -19,7 +19,7 @@ export function tierOf(factor: number): Tier {
 export const QUESTION_JOKES: string[][] = [
   ['Ti si ovo izmerio, ne procenio.', 'Ajnštajn iz komšiluka.', 'Pogodio kao baba brašno — bez vage.', 'Kao da si brojao jedan po jedan.', 'Oko sokolovo.'],
   ['Nije pogodak, ali bi te baba pohvalila.', 'Za majstora — dovoljno precizno.', 'Kao kad kažeš „stižem za pet minuta” i stigneš za deset.', 'Na pijaci bi ti ovo priznali.', "Blizu, al' nema cigare."],
-  ['Zadremao si u busu i produžio par stanica.', 'Kao kad majstor kaže: gotovo do petka.', 'Pravac dobar, adresa pogrešna.', 'Kao bus u špicu: stiže, ali ne kad treba.', 'Ni navigacija ne bi ovo spasla.'],
+  ['Promašio kao vozač GSP-a red vožnje.', 'Kao kad majstor kaže: gotovo do petka.', 'Pravac dobar, adresa pogrešna.', 'Kao bus u špicu: stiže, ali ne kad treba.', 'Ni navigacija ne bi ovo spasla.'],
   ['Ovo nije procena, ovo je želja.', 'Pogrešan red veličine, pravi entuzijazam.', 'Krenuo si peške, završio u avionu.', 'Ovaj odgovor ide pravo u bisere dana.', 'Hrabro. Netačno, ali hrabro.'],
 ];
 
