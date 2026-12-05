@@ -130,3 +130,10 @@ input, textarea { font: inherit; }
 @media (prefers-reduced-motion: reduce) { .slide-x { animation: none; } }
 .prose h3 { font-family: var(--display); font-weight: 800; font-size: 19px; margin: 20px 0 4px; }
 .prose p { margin: 6px 0; }
+
+/* meni kao pop-up */
+.menu-bg { position: fixed; inset: 0; z-index: 50; background: rgba(29,31,36,.5); display: flex; justify-content: center; align-items: flex-start; animation: fade .15s; }
+.menu-panel { width: 100%; max-width: 480px; max-height: 100dvh; overflow-y: auto; overscroll-behavior: contain; background: var(--paper); border-radius: 0 0 28px 28px; box-shadow: 0 24px 48px -16px rgba(29,31,36,.45); animation: drop .24s cubic-bezier(.2,.8,.2,1); }
+@media (min-width: 560px) { .menu-bg { padding-top: 24px; } .menu-panel { max-height: calc(100dvh - 48px); border-radius: 28px; } }
+@keyframes drop { from { transform: translateY(-28px); opacity: 0 } }
+@media (prefers-reduced-motion: reduce) { .menu-bg, .menu-panel { animation: none; } }

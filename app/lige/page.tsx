@@ -21,7 +21,7 @@ export default function Lige() {
   return (
     <div className="stack grow">
       <Banner bg="var(--green)">
-        <HeaderBack back="/meni/" />
+        <HeaderBack back="/" />
         <h1 className="h1" style={{ marginTop: 16, paddingRight: 92 }}>Moje lige</h1>
         <p className="lead" style={{ paddingRight: 92 }}>Isti dan, ista pitanja, samo tvoje društvo na tabeli.</p>
         <Eye size={80} style={{ position: 'absolute', right: 20, bottom: 24, transform: 'rotate(-7deg)' }} />
