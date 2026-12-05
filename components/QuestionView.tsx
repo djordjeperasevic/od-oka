@@ -5,7 +5,7 @@ import { evaluate } from '@/lib/calc';
 import { shortDate } from '@/lib/date';
 import { fmt, MAGNITUDES, magnitudeIndex, parseGuess } from '@/lib/format';
 import type { Day, DayQuestion, Me } from '@/lib/api/types';
-import { Eye, Icon, LogoMark, Rings } from './ui';
+import { Eye, HomeLink, Icon, LogoMark, MenuButton, Rings } from './ui';
 
 const ACCENT = '#C4401F';
 
@@ -53,7 +53,7 @@ export default function QuestionView({ me, day, q, replay, onSubmit }: { me: Me;
       <div className="banner stack grow" style={{ background: ACCENT, color: '#FFFDF8', paddingBottom: 40, overflow: 'visible' }}>
         <div style={{ position: 'absolute', inset: 0, overflow: 'hidden', borderRadius: '0 0 32px 32px' }}><Rings style={{ right: -90, top: 40 }} /></div>
         <header className="hdr">
-          <Link href="/" className="logo" style={{ color: '#FFFDF8' }}><LogoMark /><span>Od oka</span></Link>
+          <HomeLink style={{ color: '#FFFDF8' }}><LogoMark /><span>Od oka</span></HomeLink>
           <div style={{ display: 'flex', alignItems: 'center', gap: 2 }}>
             {me.streak > 0 && (
               <Link href="/statistika/" style={{ display: 'flex', alignItems: 'center', gap: 4, height: 30, padding: '0 10px', borderRadius: 999, background: 'rgba(29,31,36,.28)', fontSize: 13, fontWeight: 700, marginRight: 4 }} aria-label={`Niz od ${me.streak} dana`}>
@@ -61,7 +61,7 @@ export default function QuestionView({ me, day, q, replay, onSubmit }: { me: Me;
               </Link>
             )}
             <Link href="/statistika/" aria-label="Statistika" className="iconbtn"><Icon.stats color="#FFFDF8" /></Link>
-            <Link href="/meni/" aria-label="Meni" className="iconbtn"><Icon.menu color="#FFFDF8" /></Link>
+            <MenuButton edge={false} />
           </div>
         </header>
         <Progress done={q.position} ink="#FFFDF8" dim="rgba(255,253,248,.3)" />

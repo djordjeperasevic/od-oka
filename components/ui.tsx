@@ -1,6 +1,6 @@
 'use client';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { countdownText, msToMidnight } from '@/lib/date';
 
@@ -45,12 +45,19 @@ export function LogoMark({ ring = '#FFFDF8', pupil = '#F3C64B', size = 30 }: { r
   );
 }
 
+/** Logo vodi na početnu, osim kad si već na njoj (tada je samo natpis, bez ponovnog učitavanja) */
+export function HomeLink({ children, style }: { children: ReactNode; style?: CSSProperties }) {
+  const pathname = usePathname();
+  if (pathname === '/' || pathname === '') return <span className="logo" style={style}>{children}</span>;
+  return <Link href="/" className="logo" style={style} aria-label="Od oka, početna">{children}</Link>;
+}
+
 export function Logo({ ink, pupil }: { ink: string; pupil: string }) {
   return (
-    <Link href="/" className="logo" style={{ color: ink }} aria-label="Od oka, početna">
+    <HomeLink style={{ color: ink }}>
       <LogoMark ring={ink} pupil={pupil} />
       <span>Od oka</span>
-    </Link>
+    </HomeLink>
   );
 }
 
@@ -78,10 +85,8 @@ export function Banner({ bg, ink = '#FFFDF8', children, style, className }: { bg
   return <div className={'banner ' + (className ?? '')} style={{ background: bg, color: ink, ...style }}>{children}</div>;
 }
 
-/** Dugme sa tri linije: vodi na meni */
-export function MenuButton({ ink = '#FFFDF8', edge = true }: { ink?: string; edge?: boolean }) {
-  return <Link href="/meni/" aria-label="Meni" className={'iconbtn' + (edge ? ' edge-r' : '')}><Icon.menu color={ink} /></Link>;
-}
+/** Dugme sa tri linije: otvara meni kao pop-up */
+export { MenuButton } from './Menu';
 
 /** Standardno zaglavlje: logo levo, X desno */
 export function HeaderClose({ ink = '#FFFDF8', pupil = '#F3C64B', href = '/' }: { ink?: string; pupil?: string; href?: string }) {

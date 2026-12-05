@@ -6,7 +6,7 @@ export default function OIgri() {
   return (
     <div className="stack grow">
       <Banner bg="var(--accent)" style={{ paddingBottom: 22 }}>
-        <HeaderBack back="/meni/" />
+        <HeaderBack back="/" />
         <h1 className="display" style={{ margin: '12px 0 0', fontSize: 38, lineHeight: 1, letterSpacing: -1.2 }}>Šta je ovo,<br />bre?</h1>
         <svg viewBox="0 0 330 238" width="100%" style={{ display: 'block', maxWidth: 330, margin: '8px -10px -14px' }} role="img" aria-label="Crtež: salveta sa računicom, šoljica kafe i hemijska olovka">
           <g transform="rotate(-5 165 120)">
