@@ -1,9 +1,10 @@
 'use client';
 import Link from 'next/link';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type ChangeEvent } from 'react';
 import { evaluate } from '@/lib/calc';
 import { shortDate } from '@/lib/date';
 import { fmt, MAGNITUDES, magnitudeIndex, parseGuess } from '@/lib/format';
+import { formatGuessInput, inputKind } from '@/lib/numInput';
 import type { Day, DayQuestion, Me } from '@/lib/api/types';
 import { Eye, Icon, LogoMark, Rings } from './ui';
 
@@ -17,21 +18,23 @@ export function Progress({ total = 3, done, ink, dim }: { total?: number; done: 
   );
 }
 
-function prettify(raw: string): string {
-  // automatski razmaci hiljada dok kucaš: 6600000 → 6.600.000
-  if (/^[\d.]+$/.test(raw) && !/\.\d{1,2}$/.test(raw)) {
-    const digits = raw.replace(/\./g, '');
-    if (digits.length > 3 && digits.length < 16) return Number(digits).toLocaleString('sr-Latn-RS');
-  }
-  return raw;
-}
-
 export default function QuestionView({ me, day, q, replay, onSubmit }: { me: Me; day: Day; q: DayQuestion; replay: boolean; onSubmit: (guess: number) => Promise<void> }) {
   const [raw, setRaw] = useState('');
   const [busy, setBusy] = useState(false);
   const [closing, setClosing] = useState(false);
   const [calc, setCalc] = useState(false);
   const input = useRef<HTMLInputElement>(null);
+  const caretRef = useRef<number | null>(null);
+  useLayoutEffect(() => {
+    if (caretRef.current !== null && input.current && document.activeElement === input.current) input.current.setSelectionRange(caretRef.current, caretRef.current);
+    caretRef.current = null;
+  }, [raw]);
+  function onType(e: ChangeEvent<HTMLInputElement>) {
+    const kind = inputKind((e.nativeEvent as InputEvent).inputType);
+    const r = formatGuessInput(e.target.value, raw, kind, e.target.selectionStart ?? e.target.value.length);
+    caretRef.current = r.caret;
+    setRaw(r.value);
+  }
   const value = parseGuess(raw);
   const valid = value !== null && value > 0;
   const mag = magnitudeIndex(value);
@@ -83,7 +86,7 @@ export default function QuestionView({ me, day, q, replay, onSubmit }: { me: Me;
             <label htmlFor="procena" className="field-label">Tvoja procena <span style={{ fontWeight: 500 }}>· u jedinici: {q.unit}</span></label>
             {showEq && <span className="small" style={{ fontWeight: 700 }}>= {pretty}</span>}
           </div>
-          <input id="procena" ref={input} value={raw} onChange={(e) => setRaw(prettify(e.target.value))} inputMode="decimal" autoComplete="off" placeholder="?" aria-describedby="metar"
+          <input id="procena" ref={input} value={raw} onChange={onType} inputMode="decimal" autoComplete="off" placeholder="?" aria-describedby="metar"
             style={{ width: '100%', border: 0, outline: 0, background: 'transparent', padding: '4px 0 6px', fontFamily: 'var(--display)', fontWeight: 800, fontSize: raw.length > 11 ? 34 : 46, color: 'var(--ink)' }} />
           <div style={{ display: 'flex', gap: 4 }} aria-hidden="true">
             {MAGNITUDES.map((_, i) => <span key={i} style={{ flex: 1, height: 6, borderRadius: 3, background: mag === i ? ACCENT : '#E6DFD2', transition: 'background .2s' }} />)}

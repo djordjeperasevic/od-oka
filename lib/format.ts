@@ -50,7 +50,7 @@ export function parseGuess(raw: string): number | null {
     num = Number(s.replace(/\./g, '').replace(',', '.'));
   } else if (/^\d{1,3}(,\d{3})+$/.test(s) && mult === 1) {
     num = Number(s.replace(/,/g, '')); // 2,500,000 (engleski zapis)
-  } else if (/^\d+([.,]\d+)?$/.test(s)) {
+  } else if (/^\d+([.,]\d*)?$/.test(s)) {
     num = Number(s.replace(',', '.'));
   } else if (/^[.,]\d+$/.test(s)) {
     num = Number('0' + s.replace(',', '.'));
