@@ -52,9 +52,9 @@ export default function QuestionView({ me, day, q, replay, onSubmit }: { me: Me;
   const mult = (m: number) => { if (valid) setRaw(fmt(value! * m, 3)); else setRaw(fmt(m)); input.current?.focus(); };
 
   return (
-    <div className="stack grow">
+    <div className="stack grow split">
       <div className="banner stack grow" style={{ background: ACCENT, color: '#FFFDF8', paddingBottom: 40, overflow: 'visible' }}>
-        <div style={{ position: 'absolute', inset: 0, overflow: 'hidden', borderRadius: '0 0 32px 32px' }}><Rings style={{ right: -90, top: 40 }} /></div>
+        <div style={{ position: 'absolute', inset: 0, overflow: 'hidden', borderRadius: 'inherit' }}><Rings style={{ right: -90, top: 40 }} /></div>
         <header className="hdr">
           <HomeLink style={{ color: '#FFFDF8' }}><LogoMark /><span>Od oka</span></HomeLink>
           <div style={{ display: 'flex', alignItems: 'center', gap: 2 }}>
@@ -74,43 +74,45 @@ export default function QuestionView({ me, day, q, replay, onSubmit }: { me: Me;
         </div>
         <div className="grow" style={{ minHeight: 20 }} />
         <span className="sticker wob" style={{ alignSelf: 'flex-start' }}>{q.category}</span>
-        <h1 key={q.id} className="rise" style={{ margin: '14px 0 0', paddingRight: 64, fontFamily: 'var(--display)', fontWeight: 800, fontSize: 'clamp(28px, 8vw, 32px)', lineHeight: 1.08, letterSpacing: -.8 }}>{q.question}</h1>
-        {q.subtitle && <p style={{ margin: '10px 0 0', paddingRight: 70, fontSize: 15, lineHeight: 1.45 }}>{q.subtitle}</p>}
+        <h1 key={q.id} className="rise q-title">{q.question}</h1>
+        {q.subtitle && <p className="q-sub">{q.subtitle}</p>}
         {q.credit && <p style={{ margin: '8px 0 0', fontFamily: 'var(--hand)', fontSize: 20, fontWeight: 700 }}>— predložio/la {q.credit}</p>}
-        <Eye size={92} look closing={closing} style={{ position: 'absolute', right: 16, bottom: -30 }} />
+        <Eye size={92} look closing={closing} className="q-eye" />
       </div>
+      <div className="side">
 
-      <form className="stack" style={{ padding: '40px 20px 26px' }} onSubmit={(e) => { e.preventDefault(); submit(); }}>
-        <div className="card-bold" style={{ borderRadius: 22 }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
-            <label htmlFor="procena" className="field-label">Tvoja procena <span style={{ fontWeight: 500 }}>· u jedinici: {q.unit}</span></label>
-            {showEq && <span className="small" style={{ fontWeight: 700 }}>= {pretty}</span>}
+        <form className="stack q-form" onSubmit={(e) => { e.preventDefault(); submit(); }}>
+          <div className="card-bold" style={{ borderRadius: 22 }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
+              <label htmlFor="procena" className="field-label">Tvoja procena <span style={{ fontWeight: 500 }}>· u jedinici: {q.unit}</span></label>
+              {showEq && <span className="small" style={{ fontWeight: 700 }}>= {pretty}</span>}
+            </div>
+            <input id="procena" ref={input} value={raw} onChange={onType} inputMode="decimal" autoComplete="off" placeholder="?" aria-describedby="metar"
+              style={{ width: '100%', border: 0, outline: 0, background: 'transparent', padding: '4px 0 6px', fontFamily: 'var(--display)', fontWeight: 800, fontSize: raw.length > 11 ? 34 : 46, color: 'var(--ink)' }} />
+            <div style={{ display: 'flex', gap: 4 }} aria-hidden="true">
+              {MAGNITUDES.map((_, i) => <span key={i} style={{ flex: 1, height: 6, borderRadius: 3, background: mag === i ? ACCENT : '#E6DFD2', transition: 'background .2s' }} />)}
+            </div>
+            <div id="metar" style={{ display: 'flex', justifyContent: 'space-between', marginTop: 6, fontSize: 12, color: 'var(--mute)' }}>
+              <span>jedinice</span>
+              <span style={{ fontWeight: 700, color: 'var(--ink)' }}>{mag !== null ? MAGNITUDES[mag] : 'od oka-metar'}</span>
+              <span>milijarde</span>
+            </div>
           </div>
-          <input id="procena" ref={input} value={raw} onChange={onType} inputMode="decimal" autoComplete="off" placeholder="?" aria-describedby="metar"
-            style={{ width: '100%', border: 0, outline: 0, background: 'transparent', padding: '4px 0 6px', fontFamily: 'var(--display)', fontWeight: 800, fontSize: raw.length > 11 ? 34 : 46, color: 'var(--ink)' }} />
-          <div style={{ display: 'flex', gap: 4 }} aria-hidden="true">
-            {MAGNITUDES.map((_, i) => <span key={i} style={{ flex: 1, height: 6, borderRadius: 3, background: mag === i ? ACCENT : '#E6DFD2', transition: 'background .2s' }} />)}
+
+          <div style={{ display: 'flex', gap: 8, marginTop: 14 }}>
+            <button type="button" className="chipbtn" onClick={() => mult(1e3)}>× hiljada</button>
+            <button type="button" className="chipbtn" onClick={() => mult(1e6)}>× milion</button>
+            <button type="button" className="chipbtn" aria-label="Kalkulator" style={{ flex: 'none', width: 56 }} onClick={() => setCalc(true)}><Icon.calc size={20} /></button>
           </div>
-          <div id="metar" style={{ display: 'flex', justifyContent: 'space-between', marginTop: 6, fontSize: 12, color: 'var(--mute)' }}>
-            <span>jedinice</span>
-            <span style={{ fontWeight: 700, color: 'var(--ink)' }}>{mag !== null ? MAGNITUDES[mag] : 'od oka-metar'}</span>
-            <span>milijarde</span>
-          </div>
-        </div>
 
-        <div style={{ display: 'flex', gap: 8, marginTop: 14 }}>
-          <button type="button" className="chipbtn" onClick={() => mult(1e3)}>× hiljada</button>
-          <button type="button" className="chipbtn" onClick={() => mult(1e6)}>× milion</button>
-          <button type="button" className="chipbtn" aria-label="Kalkulator" style={{ flex: 'none', width: 56 }} onClick={() => setCalc(true)}><Icon.calc size={20} /></button>
-        </div>
+          <button type="submit" className="btn btn-dark" disabled={!valid || busy} style={{ marginTop: 20, height: 60 }}>
+            <LogoMark size={26} />Pogađaj odokativno
+          </button>
+          <p className="center small mute" style={{ margin: '14px 0 0' }}>Jedan pokušaj. Kalkulator sme, Gugl ne sme.</p>
+        </form>
 
-        <button type="submit" className="btn btn-dark" disabled={!valid || busy} style={{ marginTop: 20, height: 60 }}>
-          <LogoMark size={26} />Pogađaj odokativno
-        </button>
-        <p className="center small mute" style={{ margin: '14px 0 0' }}>Jedan pokušaj. Kalkulator sme, Gugl ne sme.</p>
-      </form>
-
-      {calc && <Calculator onClose={() => setCalc(false)} onUse={(v) => { setRaw(fmt(v, 3)); setCalc(false); }} />}
+        {calc && <Calculator onClose={() => setCalc(false)} onUse={(v) => { setRaw(fmt(v, 3)); setCalc(false); }} />}
+      </div>
     </div>
   );
 }

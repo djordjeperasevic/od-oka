@@ -46,7 +46,7 @@ function Summary({ s, seed }: { s: DaySummary; seed: string }) {
   }
 
   return (
-    <div className="stack grow">
+    <div className="stack grow split">
       <div className="banner" style={{ background: t.banner, color: t.ink }}>
         <Rings color={t.ink} style={{ left: -110, top: 120, opacity: .16 }} />
         <header className="hdr">
@@ -86,48 +86,50 @@ function Summary({ s, seed }: { s: DaySummary; seed: string }) {
         <span className="stamp stamp-in" style={{ maxWidth: 300, margin: '20px auto 0', padding: '9px 18px 11px', fontSize: 24, lineHeight: 1.1, ['--rot' as string]: '2deg' }}>{title}</span>
         <p style={{ margin: '14px 0 0', textAlign: 'center', fontSize: 15, fontStyle: 'italic' }}>{joke}</p>
       </div>
+      <div className="side">
 
-      <div className="stack grow" style={{ padding: '18px 20px 28px' }}>
-        <div className="stack" style={{ gap: 6 }}>
-          {s.rows.map((r) => (
-            <div key={r.question_id} style={{ height: 48, padding: '0 14px', background: 'var(--card)', border: '1px solid var(--line)', borderRadius: 14, display: 'flex', alignItems: 'center', gap: 12, fontSize: 14 }}>
-              <span className="dot" style={{ background: TIERS[r.tier].dot }} />
-              <span style={{ flex: 1, fontWeight: 600, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{r.short_title}</span>
-              <span className="mute">{TIERS[r.tier].name}</span>
-              <span style={{ width: 52, textAlign: 'right', fontWeight: 700 }}>{fmtFactor(r.factor)}</span>
-            </div>
-          ))}
-          <p className="small mute" style={{ margin: '2px 0 0' }}>Ukupno <b style={{ color: 'var(--ink)' }}>{s.points} poena</b> od 300 mogućih.</p>
-        </div>
-
-        {!alone && (
-          <div className="card" style={{ marginTop: 14, padding: '12px 16px 10px' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 14 }}><span style={{ fontWeight: 700 }}>Gde si među ostalima</span><span className="mute">{fmt(s.players)} {s.is_replay ? 'tog dana' : 'danas'}</span></div>
-            <div style={{ display: 'flex', alignItems: 'flex-end', gap: 5, height: 54, marginTop: 10 }} role="img" aria-label="Raspodela prosečnog promašaja svih igrača">
-              {s.histogram.map((h, i) => <div key={i} className="growY" style={{ flex: 1, height: `${Math.max(4, (h / max) * 100)}%`, background: i === s.my_bucket ? 'var(--accent)' : 'var(--line)', borderRadius: '4px 4px 0 0', animationDelay: `${i * 50}ms` }} />)}
-            </div>
-            <div style={{ position: 'relative', height: 16, marginTop: 4, fontSize: 12, color: 'var(--mute)' }}>
-              <span style={{ position: 'absolute', left: 0 }}>1×</span>
-              <span style={{ position: 'absolute', left: `${((s.my_bucket + .5) / 8) * 100}%`, transform: 'translateX(-50%)', fontWeight: 700, color: 'var(--ink)' }}>ti</span>
-              <span style={{ position: 'absolute', right: 0 }}>30×+</span>
-            </div>
+        <div className="stack grow" style={{ padding: '18px 20px 28px' }}>
+          <div className="stack" style={{ gap: 6 }}>
+            {s.rows.map((r) => (
+              <div key={r.question_id} style={{ height: 48, padding: '0 14px', background: 'var(--card)', border: '1px solid var(--line)', borderRadius: 14, display: 'flex', alignItems: 'center', gap: 12, fontSize: 14 }}>
+                <span className="dot" style={{ background: TIERS[r.tier].dot }} />
+                <span style={{ flex: 1, fontWeight: 600, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{r.short_title}</span>
+                <span className="mute">{TIERS[r.tier].name}</span>
+                <span style={{ minWidth: 52, textAlign: 'right', fontWeight: 700 }}>{fmtFactor(r.factor)}</span>
+              </div>
+            ))}
+            <p className="small mute" style={{ margin: '2px 0 0' }}>Ukupno <b style={{ color: 'var(--ink)' }}>{s.points} poena</b> od 300 mogućih.</p>
           </div>
-        )}
 
-        <div style={{ marginTop: 14, border: '1.5px dashed var(--dash)', borderRadius: 16, padding: '12px 14px', fontFamily: 'var(--mono)', fontSize: 13, lineHeight: 1.6 }} aria-label="Ovo se deli">
-          <div style={{ fontWeight: 700 }}>Od oka #{s.day_number} · {alone ? `${s.points} poena` : `bolji od ${s.percentile}% igrača`}</div>
-          <div style={{ display: 'flex', gap: 4, margin: '3px 0' }}>{s.rows.map((r) => <span key={r.question_id} style={{ width: 16, height: 16, borderRadius: 4, background: TIERS[r.tier].dot }} />)}</div>
-          <div>{title}</div>
-        </div>
+          {!alone && (
+            <div className="card" style={{ marginTop: 14, padding: '12px 16px 10px' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 14 }}><span style={{ fontWeight: 700 }}>Gde si među ostalima</span><span className="mute">{fmt(s.players)} {s.is_replay ? 'tog dana' : 'danas'}</span></div>
+              <div style={{ display: 'flex', alignItems: 'flex-end', gap: 5, height: 54, marginTop: 10 }} role="img" aria-label="Raspodela prosečnog promašaja svih igrača">
+                {s.histogram.map((h, i) => <div key={i} className="growY" style={{ flex: 1, height: `${Math.max(4, (h / max) * 100)}%`, background: i === s.my_bucket ? 'var(--accent)' : 'var(--line)', borderRadius: '4px 4px 0 0', animationDelay: `${i * 50}ms` }} />)}
+              </div>
+              <div style={{ position: 'relative', height: 16, marginTop: 4, fontSize: 12, color: 'var(--mute)' }}>
+                <span style={{ position: 'absolute', left: 0 }}>1×</span>
+                <span style={{ position: 'absolute', left: `${((s.my_bucket + .5) / 8) * 100}%`, transform: 'translateX(-50%)', fontWeight: 700, color: 'var(--ink)' }}>ti</span>
+                <span style={{ position: 'absolute', right: 0 }}>30×+</span>
+              </div>
+            </div>
+          )}
 
-        <div className="grow" style={{ minHeight: 18 }} />
-        <div style={{ display: 'flex', gap: 10 }}>
-          <button onClick={share} className="btn" style={{ flex: 1.4, height: 56, background: 'var(--accent)', color: '#fff', fontFamily: 'var(--body)', fontWeight: 700, fontSize: 17, boxShadow: '0 14px 28px -12px rgba(196,64,31,.7)' }}>
-            {copied ? <><Icon.check size={19} color="#fff" />Kopirano</> : <><Icon.share size={19} color="#fff" />Podeli</>}
-          </button>
-          <Link href="/rang/" className="btn btn-outline" style={{ flex: 1, height: 56 }}>Rang lista</Link>
+          <div style={{ marginTop: 14, border: '1.5px dashed var(--dash)', borderRadius: 16, padding: '12px 14px', fontFamily: 'var(--mono)', fontSize: 13, lineHeight: 1.6 }} aria-label="Ovo se deli">
+            <div style={{ fontWeight: 700 }}>Od oka #{s.day_number} · {alone ? `${s.points} poena` : `bolji od ${s.percentile}% igrača`}</div>
+            <div style={{ display: 'flex', gap: 4, margin: '3px 0' }}>{s.rows.map((r) => <span key={r.question_id} style={{ width: 16, height: 16, borderRadius: 4, background: TIERS[r.tier].dot }} />)}</div>
+            <div>{title}</div>
+          </div>
+
+          <div className="grow" style={{ minHeight: 18 }} />
+          <div style={{ display: 'flex', gap: 10 }}>
+            <button onClick={share} className="btn" style={{ flex: 1.4, height: 56, background: 'var(--accent)', color: '#fff', fontFamily: 'var(--body)', fontWeight: 700, fontSize: 17, boxShadow: '0 14px 28px -12px rgba(196,64,31,.7)' }}>
+              {copied ? <><Icon.check size={19} color="#fff" />Kopirano</> : <><Icon.share size={19} color="#fff" />Podeli</>}
+            </button>
+            <Link href="/rang/" className="btn btn-outline" style={{ flex: 1, height: 56 }}>Rang lista</Link>
+          </div>
+          <p className="center small mute" style={{ margin: '12px 0 0' }}>Nova pitanja za <Countdown /></p>
         </div>
-        <p className="center small mute" style={{ margin: '12px 0 0' }}>Nova pitanja za <Countdown /></p>
       </div>
     </div>
   );

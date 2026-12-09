@@ -62,9 +62,9 @@ export function Logo({ ink, pupil }: { ink: string; pupil: string }) {
 }
 
 /** Maskota: oko koje trepće */
-export function Eye({ size = 84, style, look = false, closing = false, sw = 3 }: { size?: number; style?: CSSProperties; look?: boolean; closing?: boolean; sw?: number }) {
+export function Eye({ size = 84, style, look = false, closing = false, sw = 3, className }: { size?: number; style?: CSSProperties; look?: boolean; closing?: boolean; sw?: number; className?: string }) {
   return (
-    <svg className={look ? 'look' : undefined} width={size} height={size} viewBox="0 0 92 92" aria-hidden="true" style={style}>
+    <svg className={[look ? 'look' : '', className ?? ''].join(' ').trim() || undefined} width={size} height={size} viewBox="0 0 92 92" aria-hidden="true" style={style}>
       <circle cx="46" cy="46" r="42" fill="#FFFDF8" stroke="#1D1F24" strokeWidth={sw} />
       <g className={closing ? 'closing' : 'blink'}><circle cx="46" cy="50" r="20" fill="#1D1F24" /><circle cx="53" cy="43" r="6" fill="#FFFDF8" /></g>
     </svg>
