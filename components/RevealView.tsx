@@ -66,7 +66,7 @@ export default function RevealView({ r, seed, isLast, onNext }: { r: Reveal; see
   const stampColor = r.tier === 1 ? 'var(--yellow)' : r.tier === 0 ? '#9FE0B5' : r.tier === 2 ? '#F7B27A' : '#FFB4A0';
   const lineColor = r.tier === 1 ? 'var(--yellow)' : t.color;
   return (
-    <div className="stack grow">
+    <div className="stack grow split">
       <div className="banner" style={{ background: t.banner, color: t.ink, paddingBottom: 22 }}>
         <header className="hdr">
           <Logo ink={t.ink} pupil={t.ink === '#1D1F24' ? 'var(--accent)' : '#F3C64B'} />
@@ -76,48 +76,50 @@ export default function RevealView({ r, seed, isLast, onNext }: { r: Reveal; see
           </div>
         </header>
         <Progress done={r.position} ink={t.ink} dim={dim} />
-        <p style={{ margin: '14px 0 0', fontFamily: 'var(--display)', fontWeight: 700, fontSize: 18, lineHeight: 1.2 }}>{r.question}</p>
+        <p className="r-q">{r.question}</p>
         <div className="rise" style={{ display: 'flex', gap: 10, marginTop: 14 }}>
           <div style={{ flex: 1, minWidth: 0, background: 'var(--card)', color: 'var(--ink)', border: '2px solid var(--ink)', borderRadius: 18, padding: '10px 14px' }}>
             <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--mute)' }}>Tvoja procena</div>
-            <div style={{ fontFamily: 'var(--display)', fontWeight: 800, fontSize: 'clamp(24px,7.5vw,34px)', lineHeight: 1.05, overflowWrap: 'anywhere' }}>{fmtShort(r.guess)}</div>
+            <div className="r-num">{fmtShort(r.guess)}</div>
             <div style={{ fontSize: 12, color: 'var(--mute)' }}>{r.unit}</div>
           </div>
           <div style={{ flex: 1, minWidth: 0, background: 'var(--ink)', color: '#FFFDF8', border: '2px solid var(--ink)', borderRadius: 18, padding: '10px 14px' }}>
             <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--yellow)' }}>Tačan odgovor</div>
-            <div style={{ fontFamily: 'var(--display)', fontWeight: 800, fontSize: 'clamp(24px,7.5vw,34px)', lineHeight: 1.05, overflowWrap: 'anywhere' }} aria-label={fmt(r.answer)}>{shown(count, r.answer)}</div>
+            <div className="r-num" aria-label={fmt(r.answer)}>{shown(count, r.answer)}</div>
             <div style={{ fontSize: 12, color: '#CFC6B6' }}>{r.unit}</div>
           </div>
         </div>
-        <span className="stamp stamp-in" style={{ fontSize: 34, color: stampColor, ['--rot' as string]: '-3deg' }}>{stampOf(r.tier, r.factor, r.direction)}</span>
-        <p style={{ margin: '14px 0 0', fontSize: 15, lineHeight: 1.4 }}>{s.pre}<b>{s.bold}</b>{s.post}</p>
-        <p style={{ margin: '6px 0 0', fontSize: 15, lineHeight: 1.4, fontStyle: 'italic' }}>{joke}</p>
+        <span className="stamp stamp-in r-stamp" style={{ color: stampColor, ['--rot' as string]: '-3deg' }}>{stampOf(r.tier, r.factor, r.direction)}</span>
+        <p className="r-txt" style={{ marginTop: 14 }}>{s.pre}<b>{s.bold}</b>{s.post}</p>
+        <p className="r-txt" style={{ marginTop: 6, fontStyle: 'italic' }}>{joke}</p>
       </div>
+      <div className="side">
 
-      <div className="stack grow" style={{ padding: '16px 20px 28px' }}>
-        <p style={{ margin: 0, fontSize: 14, lineHeight: 1.45, color: 'var(--mute)' }}>
-          {r.percentile === null
-            ? <>Prvi si odgovorio na ovo pitanje. </>
-            : <>Bolje si pogodio od <b style={{ color: 'var(--ink)' }}>{r.percentile}% igrača</b> koji su {r.is_replay ? 'igrali tog dana' : 'danas odgovorili na ovo pitanje'}. </>}
-          Pitanje ti nosi <b style={{ color: 'var(--ink)' }}>{r.points} {r.points === 1 ? 'poen' : 'poena'}</b>.
-        </p>
-        <NumberLine guess={r.guess} answer={r.answer} color={lineColor} />
-        <div className="card" style={{ marginTop: 18 }}>
-          <p style={{ margin: '0 0 10px', fontWeight: 700, fontSize: 15 }}>Kako se računa</p>
-          <div className="stack" style={{ gap: 9, fontSize: 14, lineHeight: 1.4 }}>
-            {r.steps.map((st, i) => (
-              <div key={i} style={{ display: 'flex', gap: 10 }}>
-                <span style={{ flex: 'none', width: 22, height: 22, borderRadius: 11, background: 'var(--paper)', fontSize: 12, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{i + 1}</span>
-                <span>{st}</span>
-              </div>
-            ))}
+        <div className="stack grow" style={{ padding: '16px 20px 28px' }}>
+          <p style={{ margin: 0, fontSize: 14, lineHeight: 1.45, color: 'var(--mute)' }}>
+            {r.percentile === null
+              ? <>Prvi si odgovorio na ovo pitanje. </>
+              : <>Bolje si pogodio od <b style={{ color: 'var(--ink)' }}>{r.percentile}% igrača</b> koji su {r.is_replay ? 'igrali tog dana' : 'danas odgovorili na ovo pitanje'}. </>}
+            Pitanje ti nosi <b style={{ color: 'var(--ink)' }}>{r.points} {r.points === 1 ? 'poen' : 'poena'}</b>.
+          </p>
+          <NumberLine guess={r.guess} answer={r.answer} color={lineColor} />
+          <div className="card" style={{ marginTop: 18 }}>
+            <p style={{ margin: '0 0 10px', fontWeight: 700, fontSize: 15 }}>Kako se računa</p>
+            <div className="stack" style={{ gap: 9, fontSize: 14, lineHeight: 1.4 }}>
+              {r.steps.map((st, i) => (
+                <div key={i} style={{ display: 'flex', gap: 10 }}>
+                  <span style={{ flex: 'none', width: 22, height: 22, borderRadius: 11, background: 'var(--paper)', fontSize: 12, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{i + 1}</span>
+                  <span>{st}</span>
+                </div>
+              ))}
+            </div>
+            {r.source && <p className="small mute" style={{ margin: '10px 0 0' }}>Izvor: {r.source}</p>}
           </div>
-          {r.source && <p className="small mute" style={{ margin: '10px 0 0' }}>Izvor: {r.source}</p>}
+          <div className="grow" style={{ minHeight: 20 }} />
+          <button className="btn" onClick={onNext} style={{ background: 'var(--ink)', color: '#fff', fontFamily: 'var(--body)', fontWeight: 700, fontSize: 18 }}>
+            {isLast ? 'Rezultat dana' : 'Sledeće pitanje'} <Icon.arrow size={20} color="#FFFFFF" />
+          </button>
         </div>
-        <div className="grow" style={{ minHeight: 20 }} />
-        <button className="btn" onClick={onNext} style={{ background: 'var(--ink)', color: '#fff', fontFamily: 'var(--body)', fontWeight: 700, fontSize: 18 }}>
-          {isLast ? 'Rezultat dana' : 'Sledeće pitanje'} <Icon.arrow size={20} color="#FFFFFF" />
-        </button>
       </div>
     </div>
   );

@@ -21,6 +21,23 @@ input, textarea { font: inherit; }
   .app { min-height: calc(100dvh - 48px); border-radius: 28px; overflow: hidden; box-shadow: 0 30px 60px -30px rgba(29,31,36,.35), 0 0 0 1px rgba(29,31,36,.06); }
 }
 
+/* ekran = baner + ostatak (.side); na telefonu jedno ispod drugog */
+.side { display: flex; flex-direction: column; flex: 0 0 auto; min-width: 0; }
+.side:has(> .grow) { flex-grow: 1; }
+.side-pad { padding: 0 20px 24px; }
+
+/* ekran sa pitanjem */
+.q-title { margin: 14px 0 0; padding-right: 64px; font-family: var(--display); font-weight: 800; font-size: clamp(28px, 8vw, 32px); line-height: 1.08; letter-spacing: -.8px; }
+.q-sub { margin: 10px 0 0; padding-right: 70px; font-size: 15px; line-height: 1.45; }
+.banner > .q-eye { position: absolute; right: 16px; bottom: -30px; }
+.q-form { padding: 40px 20px 26px; }
+
+/* ekran sa rezultatom pitanja */
+.r-q { margin: 14px 0 0; font-family: var(--display); font-weight: 700; font-size: 18px; line-height: 1.2; }
+.r-num { font-family: var(--display); font-weight: 800; font-size: clamp(24px, 7.5vw, 34px); line-height: 1.05; overflow-wrap: anywhere; }
+.r-stamp { font-size: 34px; }
+.r-txt { margin: 0; font-size: 15px; line-height: 1.4; }
+
 /* baner na vrhu svakog ekrana */
 .banner { position: relative; overflow: hidden; border-radius: 0 0 32px 32px; padding: 12px 20px 26px; }
 .banner > * { position: relative; }
@@ -137,3 +154,31 @@ input, textarea { font: inherit; }
 @media (min-width: 560px) { .menu-bg { padding-top: 24px; } .menu-panel { max-height: calc(100dvh - 48px); border-radius: 28px; } }
 @keyframes drop { from { transform: translateY(-28px); opacity: 0 } }
 @media (prefers-reduced-motion: reduce) { .menu-bg, .menu-panel { animation: none; } }
+
+/* desktop: baner levo kao velika naslovna ploča, sadržaj desno */
+@media (min-width: 960px) {
+  body { padding: 32px; }
+  .app { max-width: 1180px; min-height: calc(100dvh - 64px); overflow: clip; }
+  .split { flex-direction: row; align-items: flex-start; }
+  .split > .banner {
+    flex: 0 0 54%; display: flex; flex-direction: column; justify-content: center;
+    margin: 14px 0 14px 14px; border-radius: 26px; padding: 104px 56px 56px;
+    position: sticky; top: 46px; min-height: calc(100dvh - 92px); align-self: flex-start;
+  }
+  .split > .banner > .hdr { position: absolute; top: 22px; left: 56px; right: 56px; }
+  .split > .side { flex: 1 1 0; align-self: stretch; padding: 36px 28px 30px; justify-content: center; }
+  .split > .side.side-pad { padding: 36px 48px 30px; }
+  .split > .side > .grow { flex-grow: 0; }
+  .split .h1 { font-size: 56px; letter-spacing: -1.6px; }
+  .split .lead { font-size: 18px; max-width: 520px; }
+
+  .q-title { font-size: clamp(36px, 3.4vw, 50px); line-height: 1.04; letter-spacing: -1.6px; padding-right: 40px; margin-top: 18px; }
+  .q-sub { font-size: 18px; padding-right: 40px; max-width: 560px; }
+  .banner > .q-eye { right: -46px; bottom: auto; top: calc(50% - 46px); z-index: 2; }
+  .q-form { padding: 0 32px; }
+  .r-q { font-size: 26px; line-height: 1.15; letter-spacing: -.4px; }
+  .r-num { font-size: 46px; }
+  .r-stamp { font-size: 46px; margin-top: 26px; }
+  .r-txt { font-size: 18px; line-height: 1.45; }
+  .menu-bg { padding-top: 46px; }
+}

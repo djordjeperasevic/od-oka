@@ -4,7 +4,7 @@ import { Banner, Eye, HeaderBack, Icon } from '@/components/ui';
 
 export default function OIgri() {
   return (
-    <div className="stack grow">
+    <div className="stack grow split">
       <Banner bg="var(--accent)" style={{ paddingBottom: 22 }}>
         <HeaderBack back="/" />
         <h1 className="display" style={{ margin: '12px 0 0', fontSize: 38, lineHeight: 1, letterSpacing: -1.2 }}>Šta je ovo,<br />bre?</h1>
@@ -34,25 +34,27 @@ export default function OIgri() {
           </g>
         </svg>
       </Banner>
-      <div style={{ margin: '20px 20px 0', fontSize: 15, lineHeight: 1.5 }}>
-        <p style={{ margin: 0 }}><b>Od oka</b> je dnevna igra procene. Svakog dana tri pitanja na koja niko ne zna tačan odgovor napamet — ali se do njega stiže računicom na salveti.</p>
-        <p style={{ margin: '10px 0 0' }}>Tehnika se zove Fermijeva procena, po fizičaru Enriku Fermiju. Snagu prve atomske bombe procenio je tako što je pustio parčiće papira iz ruke i izmerio koliko ih je talas odbacio.</p>
-        <p style={{ margin: '10px 0 0' }}>Poenta nije da pogodiš u dinar. Poenta je da ne promašiš za sto puta.</p>
-      </div>
-      <div className="stack" style={{ margin: '18px 20px 0', gap: 8 }}>
-        {['Ista tri pitanja dobija cela Srbija, svaki dan u ponoć.', 'Jedan pokušaj po pitanju. Kalkulator smeš, Gugl je varanje.', 'Uz svaki tačan odgovor ide i računica, da vidiš gde si skrenuo.'].map((t, i) => (
-          <div key={i} style={{ display: 'flex', gap: 12, alignItems: 'flex-start' }}><span className="num-badge" style={{ width: 30, height: 30, borderRadius: 15 }}>{i + 1}</span><p style={{ margin: '4px 0 0', fontSize: 15, lineHeight: 1.4 }}>{t}</p></div>
-        ))}
-      </div>
-      <div style={{ position: 'relative', margin: '20px 20px 0', background: 'var(--yellow)', border: '2px solid var(--ink)', borderRadius: 22, padding: '14px 16px 16px', boxShadow: '4px 4px 0 var(--ink)', overflow: 'hidden' }}>
-        <Eye size={120} sw={3.4} style={{ position: 'absolute', right: -18, bottom: -22, opacity: .9 }} />
-        <p className="display" style={{ position: 'relative', margin: 0, paddingRight: 76, fontSize: 20, lineHeight: 1.15 }}>Nema tačnog odgovora bez računice</p>
-        <p style={{ position: 'relative', margin: '6px 0 0', paddingRight: 76, fontSize: 14, lineHeight: 1.45 }}>Pitanja koja se ne mogu izračunati, nego samo znati, kod nas ne prolaze.</p>
-      </div>
-      <div className="grow" style={{ minHeight: 24 }} />
-      <div className="stack" style={{ padding: '0 20px 20px', gap: 8 }}>
-        <Link href="/" className="btn btn-dark">Igraj današnja pitanja</Link>
-        <Link href="/predlozi/" className="btn-plain" style={{ fontSize: 15, fontWeight: 700 }}>Imaš ideju za pitanje? Piši nam<Icon.chev size={16} /></Link>
+      <div className="side">
+        <div style={{ margin: '20px 20px 0', fontSize: 15, lineHeight: 1.5 }}>
+          <p style={{ margin: 0 }}><b>Od oka</b> je dnevna igra procene. Svakog dana tri pitanja na koja niko ne zna tačan odgovor napamet — ali se do njega stiže računicom na salveti.</p>
+          <p style={{ margin: '10px 0 0' }}>Tehnika se zove Fermijeva procena, po fizičaru Enriku Fermiju. Snagu prve atomske bombe procenio je tako što je pustio parčiće papira iz ruke i izmerio koliko ih je talas odbacio.</p>
+          <p style={{ margin: '10px 0 0' }}>Poenta nije da pogodiš u dinar. Poenta je da ne promašiš za sto puta.</p>
+        </div>
+        <div className="stack" style={{ margin: '18px 20px 0', gap: 8 }}>
+          {['Ista tri pitanja dobija cela Srbija, svaki dan u ponoć.', 'Jedan pokušaj po pitanju. Kalkulator smeš, Gugl je varanje.', 'Uz svaki tačan odgovor ide i računica, da vidiš gde si skrenuo.'].map((t, i) => (
+            <div key={i} style={{ display: 'flex', gap: 12, alignItems: 'flex-start' }}><span className="num-badge" style={{ width: 30, height: 30, borderRadius: 15 }}>{i + 1}</span><p style={{ margin: '4px 0 0', fontSize: 15, lineHeight: 1.4 }}>{t}</p></div>
+          ))}
+        </div>
+        <div style={{ position: 'relative', margin: '20px 20px 0', background: 'var(--yellow)', border: '2px solid var(--ink)', borderRadius: 22, padding: '14px 16px 16px', boxShadow: '4px 4px 0 var(--ink)', overflow: 'hidden' }}>
+          <Eye size={120} sw={3.4} style={{ position: 'absolute', right: -18, bottom: -22, opacity: .9 }} />
+          <p className="display" style={{ position: 'relative', margin: 0, paddingRight: 76, fontSize: 20, lineHeight: 1.15 }}>Nema tačnog odgovora bez računice</p>
+          <p style={{ position: 'relative', margin: '6px 0 0', paddingRight: 76, fontSize: 14, lineHeight: 1.45 }}>Pitanja koja se ne mogu izračunati, nego samo znati, kod nas ne prolaze.</p>
+        </div>
+        <div className="grow" style={{ minHeight: 24 }} />
+        <div className="stack" style={{ padding: '0 20px 20px', gap: 8 }}>
+          <Link href="/" className="btn btn-dark">Igraj današnja pitanja</Link>
+          <Link href="/predlozi/" className="btn-plain" style={{ fontSize: 15, fontWeight: 700 }}>Imaš ideju za pitanje? Piši nam<Icon.chev size={16} /></Link>
+        </div>
       </div>
     </div>
   );

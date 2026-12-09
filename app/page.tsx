@@ -86,22 +86,24 @@ function Game() {
 
 function Locked({ title, text, href, cta }: { title: string; text: string; href: string; cta: string }) {
   return (
-    <>
+    <div className="stack grow split">
       <Banner bg="#1D1F24"><HeaderClose /><h1 className="h1" style={{ paddingRight: 96 }}>{title}</h1><p className="lead" style={{ paddingRight: 96, color: '#E8E2D6' }}>{text}</p><Eye size={80} style={{ position: 'absolute', right: 20, bottom: 26 }} /></Banner>
-      <div className="grow" />
-      <div className="pad" style={{ paddingBottom: 20 }}>
-        <Link href={href} className="btn btn-accent">{cta}</Link>
-        <Link href="/" className="btn-plain">Nazad na današnja pitanja</Link>
+      <div className="side">
+        <div className="grow" />
+        <div className="pad" style={{ paddingBottom: 20 }}>
+          <Link href={href} className="btn btn-accent">{cta}</Link>
+          <Link href="/" className="btn-plain">Nazad na današnja pitanja</Link>
+        </div>
       </div>
-    </>
+    </div>
   );
 }
 
 function NoQuestions() {
   return (
-    <>
+    <div className="stack grow split">
       <Banner bg="var(--accent)"><HeaderClose /><h1 className="h1" style={{ paddingRight: 96 }}>Pitanja još kuvaju</h1><p className="lead" style={{ paddingRight: 96 }}>Za danas nema pitanja u bazi. Svrati malo kasnije.</p><Eye size={80} style={{ position: 'absolute', right: 20, bottom: 26 }} /></Banner>
-      <p className="pad mute" style={{ marginTop: 18 }}>Nova pitanja za <Countdown />.</p>
-    </>
+      <div className="side"><p className="pad mute" style={{ marginTop: 18 }}>Nova pitanja za <Countdown />.</p></div>
+    </div>
   );
 }

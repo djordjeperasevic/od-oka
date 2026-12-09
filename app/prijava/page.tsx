@@ -33,30 +33,32 @@ export default function Prijava() {
   }
 
   return (
-    <div className="stack grow">
+    <div className="stack grow split">
       <Banner bg="var(--blue)" style={{ paddingBottom: 30 }}>
         <HeaderClose />
         <h1 className="h1" style={{ paddingRight: 96 }}>Sačuvaj svoj niz</h1>
         <p className="lead" style={{ paddingRight: 96 }}>Igraš i bez naloga. Sa nalogom ti rezultati ostaju i kad promeniš telefon.</p>
         <Eye size={84} style={{ position: 'absolute', right: 20, bottom: 28, transform: 'rotate(6deg)' }} />
       </Banner>
-      <div className="stack" style={{ gap: 10, margin: '20px 20px 0' }}>
-        <button onClick={() => oauth('google')} className="btn" style={{ height: 52, border: '2px solid var(--ink)', background: 'var(--card)', color: 'var(--ink)', fontFamily: 'var(--body)', fontWeight: 700, fontSize: 16 }}><Icon.google />Nastavi preko Google-a</button>
-        {APPLE_ENABLED && <button onClick={() => oauth('apple')} className="btn" style={{ height: 52, border: '2px solid var(--ink)', background: 'var(--ink)', color: 'var(--card)', fontFamily: 'var(--body)', fontWeight: 700, fontSize: 16 }}><Icon.apple />Nastavi preko Apple-a</button>}
-      </div>
-      <div className="mute" style={{ display: 'flex', alignItems: 'center', gap: 12, margin: '18px 20px 0', fontSize: 13, fontWeight: 600 }}>
-        <span className="grow" style={{ height: 1, background: '#CFC6B6' }} />ili imejlom<span className="grow" style={{ height: 1, background: '#CFC6B6' }} />
-      </div>
-      <form onSubmit={sendLink} className="card-bold" style={{ margin: '14px 20px 0', padding: '14px 18px 16px' }}>
-        <label htmlFor="imejl" className="field-label">Tvoja imejl adresa</label>
-        <input id="imejl" type="email" inputMode="email" autoComplete="email" placeholder="ime@primer.rs" value={email} onChange={(e) => { setEmail(e.target.value); setErr(null); }} className="field" />
-        {err ? <p className="field-err" role="alert">{err}</p> : <p className="mute" style={{ margin: '10px 0 0', fontSize: 13, lineHeight: 1.45 }}>Šaljemo ti link za prijavu. Bez lozinke, a važi i kao registracija ako nemaš nalog.</p>}
-      </form>
-      <div className="dashed" style={{ margin: '16px 20px 0' }}><b>Današnji rezultat se ne gubi.</b> Sve što si odigrao na ovom uređaju prebacujemo na nalog.</div>
-      <div className="grow" style={{ minHeight: 20 }} />
-      <div style={{ padding: '0 20px 14px', ['--accent' as string]: 'var(--blue)' }}>
-        <button className="btn btn-dark" onClick={() => sendLink()} disabled={busy}>{busy ? 'Šaljem…' : 'Pošalji mi link'}</button>
-        <p className="mute center" style={{ margin: '12px 0 0', fontSize: 12, lineHeight: 1.45 }}>Nastavkom prihvataš <Link href="/uslovi/" style={{ textDecoration: 'underline' }}>uslove korišćenja</Link> i <Link href="/privatnost/" style={{ textDecoration: 'underline' }}>politiku privatnosti</Link>.</p>
+      <div className="side">
+        <div className="stack" style={{ gap: 10, margin: '20px 20px 0' }}>
+          <button onClick={() => oauth('google')} className="btn" style={{ height: 52, border: '2px solid var(--ink)', background: 'var(--card)', color: 'var(--ink)', fontFamily: 'var(--body)', fontWeight: 700, fontSize: 16 }}><Icon.google />Nastavi preko Google-a</button>
+          {APPLE_ENABLED && <button onClick={() => oauth('apple')} className="btn" style={{ height: 52, border: '2px solid var(--ink)', background: 'var(--ink)', color: 'var(--card)', fontFamily: 'var(--body)', fontWeight: 700, fontSize: 16 }}><Icon.apple />Nastavi preko Apple-a</button>}
+        </div>
+        <div className="mute" style={{ display: 'flex', alignItems: 'center', gap: 12, margin: '18px 20px 0', fontSize: 13, fontWeight: 600 }}>
+          <span className="grow" style={{ height: 1, background: '#CFC6B6' }} />ili imejlom<span className="grow" style={{ height: 1, background: '#CFC6B6' }} />
+        </div>
+        <form onSubmit={sendLink} className="card-bold" style={{ margin: '14px 20px 0', padding: '14px 18px 16px' }}>
+          <label htmlFor="imejl" className="field-label">Tvoja imejl adresa</label>
+          <input id="imejl" type="email" inputMode="email" autoComplete="email" placeholder="ime@primer.rs" value={email} onChange={(e) => { setEmail(e.target.value); setErr(null); }} className="field" />
+          {err ? <p className="field-err" role="alert">{err}</p> : <p className="mute" style={{ margin: '10px 0 0', fontSize: 13, lineHeight: 1.45 }}>Šaljemo ti link za prijavu. Bez lozinke, a važi i kao registracija ako nemaš nalog.</p>}
+        </form>
+        <div className="dashed" style={{ margin: '16px 20px 0' }}><b>Današnji rezultat se ne gubi.</b> Sve što si odigrao na ovom uređaju prebacujemo na nalog.</div>
+        <div className="grow" style={{ minHeight: 20 }} />
+        <div style={{ padding: '0 20px 14px', ['--accent' as string]: 'var(--blue)' }}>
+          <button className="btn btn-dark" onClick={() => sendLink()} disabled={busy}>{busy ? 'Šaljem…' : 'Pošalji mi link'}</button>
+          <p className="mute center" style={{ margin: '12px 0 0', fontSize: 12, lineHeight: 1.45 }}>Nastavkom prihvataš <Link href="/uslovi/" style={{ textDecoration: 'underline' }}>uslove korišćenja</Link> i <Link href="/privatnost/" style={{ textDecoration: 'underline' }}>politiku privatnosti</Link>.</p>
+        </div>
       </div>
     </div>
   );

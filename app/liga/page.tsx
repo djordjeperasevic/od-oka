@@ -48,55 +48,57 @@ function Liga() {
   if (l.days_to_reset) sub.push(`${l.days_to_reset} ${plural(l.days_to_reset, 'dan', 'dana', 'dana')} do nulovanja`);
 
   return (
-    <div className="stack grow">
+    <div className="stack grow split">
       <Banner bg="var(--green)" style={{ paddingBottom: 24, overflow: 'visible' }}>
         <HeaderBack back="/lige/" right={<button aria-label="Podešavanja lige" className="iconbtn edge-r" onClick={() => setSettings(true)}><Icon.gear color="#FFFDF8" /></button>} />
         <h1 className="display" style={{ margin: '14px 0 0', fontSize: 34, lineHeight: 1.02, letterSpacing: -1 }}>{l.name}</h1>
         <p style={{ margin: '8px 0 0', fontSize: 14 }}>{sub.join(' · ')}</p>
       </Banner>
-      <div style={{ margin: '-12px 20px 0', position: 'relative', background: 'var(--yellow)', border: '2px solid var(--ink)', borderRadius: 18, padding: '12px 14px', boxShadow: '4px 4px 0 var(--ink)', display: 'flex', alignItems: 'center', gap: 12 }}>
-        <div className="grow" style={{ minWidth: 0 }}>
-          <p className="mute" style={{ margin: 0, fontSize: 12, fontWeight: 700 }}>Kod za ulazak</p>
-          <p className="display" style={{ margin: '1px 0 0', fontSize: 24, letterSpacing: 1.5 }}>{l.code}</p>
+      <div className="side">
+        <div style={{ margin: '-12px 20px 0', position: 'relative', background: 'var(--yellow)', border: '2px solid var(--ink)', borderRadius: 18, padding: '12px 14px', boxShadow: '4px 4px 0 var(--ink)', display: 'flex', alignItems: 'center', gap: 12 }}>
+          <div className="grow" style={{ minWidth: 0 }}>
+            <p className="mute" style={{ margin: 0, fontSize: 12, fontWeight: 700 }}>Kod za ulazak</p>
+            <p className="display" style={{ margin: '1px 0 0', fontSize: 24, letterSpacing: 1.5 }}>{l.code}</p>
+          </div>
+          <button className="btn-sm" onClick={invite}><Icon.share size={16} color="#FFFDF8" />Pozovi</button>
         </div>
-        <button className="btn-sm" onClick={invite}><Icon.share size={16} color="#FFFDF8" />Pozovi</button>
-      </div>
-      <div className="tabs" style={{ margin: '16px 20px 0' }} role="tablist">
-        {([['period', SCOPE_LABEL[l.period]], ['today', 'Danas'], ['all', 'Sve vreme']] as const).map(([k, t]) => (
-          <button key={k} role="tab" aria-selected={scope === k} className={'tab' + (scope === k ? ' on' : '')} onClick={() => setScope(k)}>{t}</button>
-        ))}
-      </div>
-      <div className="card rows" style={{ margin: '12px 20px 0', padding: '4px 14px' }}>
-        {l.rows.map((r) => (
-          <div key={r.user_id} style={{ height: 46, display: 'flex', alignItems: 'center', gap: 10, fontSize: 14 }}>
-            {r.rank <= 3 ? <span className="rank" style={{ background: RANK_BG[r.rank - 1] }}>{r.rank}</span> : <span style={{ flex: 'none', width: 26, textAlign: 'center', fontWeight: 700, color: 'var(--mute)' }}>{r.rank}</span>}
-            <span style={{ flex: 1, minWidth: 0, fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', color: r.played_today || r.me ? 'var(--ink)' : 'var(--mute)' }}>{r.nickname}{r.me && <span style={{ fontWeight: 700, color: 'var(--mute)' }}> · ti</span>}</span>
-            {!r.played_today ? <span style={{ flex: 'none', padding: '2px 7px', borderRadius: 7, background: 'var(--paper)', fontSize: 11, fontWeight: 700, color: 'var(--mute)' }}>nije igrao/la</span>
-              : r.delta ? <span style={{ flex: 'none', display: 'flex', alignItems: 'center', gap: 2, fontSize: 12, fontWeight: 700, color: r.delta > 0 ? 'var(--green)' : 'var(--red)' }}>{r.delta > 0 ? <Icon.up size={13} /> : <Icon.down size={13} />}{Math.abs(r.delta)}</span>
-              : <span style={{ flex: 'none', width: 17 }} />}
-            <span style={{ flex: 'none', width: 48, textAlign: 'right', fontWeight: 800 }}>{fmt(r.points)}</span>
-          </div>
-        ))}
-      </div>
-      <p className="mute small" style={{ margin: '10px 20px 0' }}>Strelica pokazuje promenu mesta od juče.</p>
-      {l.pearl && (
-        <div className="card-bold" style={{ margin: '18px 20px 0', borderRadius: 20, padding: '13px 16px' }}>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
-            <p className="display" style={{ margin: 0, fontSize: 19 }}>Biser lige</p><span className="mute" style={{ fontSize: 12, fontWeight: 700 }}>juče</span>
-          </div>
-          <div style={{ marginTop: 8, display: 'flex', alignItems: 'baseline', gap: 8, flexWrap: 'wrap' }}>
-            <span className="display" style={{ fontSize: 24 }}>{fmtShort(l.pearl.guess)}</span>
-            <span className="mute small">tačno: {fmtShort(l.pearl.answer)} · {fmt(l.pearl.factor)}× {l.pearl.direction > 0 ? 'previše' : 'premalo'}</span>
-          </div>
-          <p style={{ margin: '6px 0 0', fontSize: 14, lineHeight: 1.4 }}><b>{l.pearl.nickname}</b> na pitanju „{l.pearl.short_title}”.</p>
+        <div className="tabs" style={{ margin: '16px 20px 0' }} role="tablist">
+          {([['period', SCOPE_LABEL[l.period]], ['today', 'Danas'], ['all', 'Sve vreme']] as const).map(([k, t]) => (
+            <button key={k} role="tab" aria-selected={scope === k} className={'tab' + (scope === k ? ' on' : '')} onClick={() => setScope(k)}>{t}</button>
+          ))}
         </div>
-      )}
-      <div className="grow" style={{ minHeight: 20 }} />
-      <div style={{ padding: '0 20px 20px', display: 'flex', gap: 10 }}>
-        <Link href="/" className="btn btn-accent" style={{ flexGrow: 1, height: 56, fontSize: 17 }}>Igraj današnja pitanja</Link>
-        <button aria-label="Podeli tabelu" onClick={invite} style={{ flex: 'none', width: 56, height: 56, border: '2px solid var(--ink)', borderRadius: 28, background: 'var(--card)', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}><Icon.share size={20} /></button>
+        <div className="card rows" style={{ margin: '12px 20px 0', padding: '4px 14px' }}>
+          {l.rows.map((r) => (
+            <div key={r.user_id} style={{ height: 46, display: 'flex', alignItems: 'center', gap: 10, fontSize: 14 }}>
+              {r.rank <= 3 ? <span className="rank" style={{ background: RANK_BG[r.rank - 1] }}>{r.rank}</span> : <span style={{ flex: 'none', width: 26, textAlign: 'center', fontWeight: 700, color: 'var(--mute)' }}>{r.rank}</span>}
+              <span style={{ flex: 1, minWidth: 0, fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', color: r.played_today || r.me ? 'var(--ink)' : 'var(--mute)' }}>{r.nickname}{r.me && <span style={{ fontWeight: 700, color: 'var(--mute)' }}> · ti</span>}</span>
+              {!r.played_today ? <span style={{ flex: 'none', padding: '2px 7px', borderRadius: 7, background: 'var(--paper)', fontSize: 11, fontWeight: 700, color: 'var(--mute)' }}>nije igrao/la</span>
+                : r.delta ? <span style={{ flex: 'none', display: 'flex', alignItems: 'center', gap: 2, fontSize: 12, fontWeight: 700, color: r.delta > 0 ? 'var(--green)' : 'var(--red)' }}>{r.delta > 0 ? <Icon.up size={13} /> : <Icon.down size={13} />}{Math.abs(r.delta)}</span>
+                : <span style={{ flex: 'none', width: 17 }} />}
+              <span style={{ flex: 'none', width: 48, textAlign: 'right', fontWeight: 800 }}>{fmt(r.points)}</span>
+            </div>
+          ))}
+        </div>
+        <p className="mute small" style={{ margin: '10px 20px 0' }}>Strelica pokazuje promenu mesta od juče.</p>
+        {l.pearl && (
+          <div className="card-bold" style={{ margin: '18px 20px 0', borderRadius: 20, padding: '13px 16px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
+              <p className="display" style={{ margin: 0, fontSize: 19 }}>Biser lige</p><span className="mute" style={{ fontSize: 12, fontWeight: 700 }}>juče</span>
+            </div>
+            <div style={{ marginTop: 8, display: 'flex', alignItems: 'baseline', gap: 8, flexWrap: 'wrap' }}>
+              <span className="display" style={{ fontSize: 24 }}>{fmtShort(l.pearl.guess)}</span>
+              <span className="mute small">tačno: {fmtShort(l.pearl.answer)} · {fmt(l.pearl.factor)}× {l.pearl.direction > 0 ? 'previše' : 'premalo'}</span>
+            </div>
+            <p style={{ margin: '6px 0 0', fontSize: 14, lineHeight: 1.4 }}><b>{l.pearl.nickname}</b> na pitanju „{l.pearl.short_title}”.</p>
+          </div>
+        )}
+        <div className="grow" style={{ minHeight: 20 }} />
+        <div style={{ padding: '0 20px 20px', display: 'flex', gap: 10 }}>
+          <Link href="/" className="btn btn-accent" style={{ flexGrow: 1, height: 56, fontSize: 17 }}>Igraj današnja pitanja</Link>
+          <button aria-label="Podeli tabelu" onClick={invite} style={{ flex: 'none', width: 56, height: 56, border: '2px solid var(--ink)', borderRadius: 28, background: 'var(--card)', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}><Icon.share size={20} /></button>
+        </div>
+        {settings && <Settings l={l} onClose={() => setSettings(false)} onChanged={reload} />}
       </div>
-      {settings && <Settings l={l} onClose={() => setSettings(false)} onChanged={reload} />}
     </div>
   );
 }
