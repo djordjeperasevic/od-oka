@@ -5,8 +5,8 @@ export type Tier = 0 | 1 | 2 | 3;
 export const TIERS = [
   { name: 'Pogodak', stamp: 'Pogodak!', range: 'promašaj do 1,5×', color: '#2E7D4F', dot: '#2E7D4F', banner: '#2E7D4F', ink: '#FFFDF8' },
   { name: 'Tu negde', stamp: 'Tu negde!', range: 'od 1,5× do 3×', color: '#E6B325', dot: '#E6B325', banner: '#F3C64B', ink: '#1D1F24' },
-  { name: 'Promašio stanicu', stamp: 'Promašio stanicu!', range: 'od 3× do 10×', color: '#E07B2A', dot: '#E07B2A', banner: '#E07B2A', ink: '#1D1F24' },
-  { name: 'Ode u Surčin', stamp: 'Ode u Surčin!', range: 'preko 10×', color: '#C4401F', dot: '#C4401F', banner: '#C4401F', ink: '#FFFDF8' },
+  { name: 'Dobar red veličine', stamp: 'Dobar red veličine!', range: 'od 3× do 10×', color: '#E07B2A', dot: '#E07B2A', banner: '#E07B2A', ink: '#1D1F24' },
+  { name: 'Promašena nula', stamp: 'Promašena nula!', range: 'preko 10×', color: '#C4401F', dot: '#C4401F', banner: '#C4401F', ink: '#FFFDF8' },
 ] as const;
 
 export function tierOf(factor: number): Tier {
@@ -16,25 +16,38 @@ export function tierOf(factor: number): Tier {
   return 3;
 }
 
+const ZERO_WORDS = ['', 'jedna', 'dve', 'tri', 'četiri', 'pet', 'šest', 'sedam', 'osam', 'devet'];
+
+/** Natpis na pečatu posle pitanja. Za promašaj preko 10× kaže tačno koliko nula fali ili je višak. */
+export function stampOf(tier: Tier, factor: number, direction: number): string {
+  if (tier !== 3) return TIERS[tier].stamp;
+  const n = Math.max(1, Math.floor(Math.log10(factor)));
+  if (n === 1) return direction > 0 ? 'Nula viška!' : 'Fali jedna nula!';
+  const w = ZERO_WORDS[n] ?? String(n);
+  const few = n < 5;
+  const cap = w.charAt(0).toUpperCase() + w.slice(1);
+  return direction > 0 ? `${cap} ${few ? 'nule' : 'nula'} viška!` : `${few ? 'Fale' : 'Fali'} ${w} ${few ? 'nule' : 'nula'}!`;
+}
+
 export const QUESTION_JOKES: string[][] = [
-  ['Ti si ovo izmerio, ne procenio.', 'Ajnštajn iz komšiluka.', 'Pogodio kao baba brašno — bez vage.', 'Kao da si brojao jedan po jedan.', 'Oko sokolovo.'],
-  ['Nije pogodak, ali bi te baba pohvalila.', 'Za majstora — dovoljno precizno.', 'Kao kad kažeš „stižem za pet minuta” i stigneš za deset.', 'Na pijaci bi ti ovo priznali.', "Blizu, al' nema cigare."],
-  ['Promašio kao vozač GSP-a red vožnje.', 'Kao kad majstor kaže: gotovo do petka.', 'Pravac dobar, adresa pogrešna.', 'Kao bus u špicu: stiže, ali ne kad treba.', 'Ni navigacija ne bi ovo spasla.'],
-  ['Ovo nije procena, ovo je želja.', 'Pogrešan red veličine, pravi entuzijazam.', 'Krenuo si peške, završio u avionu.', 'Ovaj odgovor ide pravo u bisere dana.', 'Hrabro. Netačno, ali hrabro.'],
+  ['Ovo bi Fermi potpisao.', 'Računica od oka, rezultat kao sa vage.', 'Ni sa kalkulatorom ne bi bilo bliže.', 'Mirno možeš da kažeš da si znao.', 'Brojke su te danas slušale.'],
+  ['Dovoljno blizu da kažeš „pa to sam i rekao”.', 'Na pijaci bi ti ovo priznali.', 'Jedna pretpostavka je malo lutala, ostale su držale pravac.', 'Za procenu od oka, ovo je odlična brojka.', 'Fermi bi klimnuo glavom.'],
+  ['Broj cifara je dobar, same cifre još nisu.', 'Okvir je pogođen. U računici ispod vidi koji je korak pobegao.', 'Pravac dobar, adresa pogrešna.', 'Ovo je i dalje procena sa kojom može da se radi.', 'Između tebe i pogotka stoji jedna pretpostavka.'],
+  ['Jedna pretpostavka je povukla ceo broj sa sobom.', 'Pogrešan red veličine, pravi entuzijazam.', 'Hrabro. Netačno, ali hrabro.', 'Ovaj odgovor ide pravo u bisere dana.', 'Pogledaj računicu ispod: tačno se vidi gde je nula iskočila.'],
 ];
 
 export const DAY_TITLES = [
-  'Pogodio od oka, kao da si merio',
-  'Tu negde, sasvim pristojno',
-  'Promašio stanicu, ali si u pravom autobusu',
-  'Ode u Surčin, pravo na pistu',
+  'Oko kao vaga',
+  'Tu negde, kako i treba',
+  'Red veličine pogođen',
+  'Nule su danas lutale',
 ];
 
 export const DAY_JOKES: string[][] = [
-  ['Danas si bio živi kalkulator.', 'Tri pitanja, nula panike.', 'Komšije već pitaju za savet.', 'Dan za pamćenje — i za skrinšot.', 'Oko te danas nije prevarilo.'],
-  ['Solidan dan, bez velikih iznenađenja.', 'Nije savršeno, ali je pošteno.', 'Dan kao topla pogača — dobar, ne savršen.', 'Bio si blizu, sva tri puta otprilike.', 'Prosečno? Ne. Pristojno? Da.'],
-  ['Krenuo si dobro, pa produžio dve stanice.', 'Jedno pitanje te je odvezlo na okretnicu.', 'Vozio si po osećaju, a osećaj je kasnio.', 'Polazak na vreme, dolazak — kako kad.', 'Sutra nova linija, nova šansa.'],
-  ['Danas si leteo, ali ne na pravu destinaciju.', 'Pasoš spakovan, odgovori nisu.', 'Bar su biseri dana zahvalni.', 'Danas brojke nisu bile tvoj teren.', 'Ponoć donosi nova pitanja. I oproštaj.'],
+  ['U proseku si promašio manje od 1,5×. To se zove osećaj za brojke.', 'Danas si procenjivao kao da imaš vagu u oku.', 'Ovakav dan se deli bez objašnjenja.', 'Bliže od ovoga se ne procenjuje, samo meri.', 'Fermi bi ti danas dao da vodiš čas.'],
+  ['U proseku si bio unutar 3× od tačnog. Za procenu od oka, to je dobro.', 'Pretpostavke su držale pravac, samo su malo zaokruživale.', 'Ovo je rezultat kojim se mirno hvališ za ručkom.', 'Dovoljno blizu da tvoje „otprilike” ima težinu.', 'Još jedna preciznija pretpostavka i bio bi u dlaku.'],
+  ['U proseku si promašio između 3× i 10×. Broj cifara je tvoj, same cifre nisu.', 'Okvir je bio dobar. Sutra proveri svaki korak računice.', 'Pogledaj računice: obično jedan korak napravi najveću razliku.', 'Znao si o koliko cifara se radi. To je pola posla.', 'Solidna osnova. Sutra samo stegni pretpostavke.'],
+  ['U proseku si promašio više od 10×, odnosno za celu nulu.', 'Danas je bar jedna nula otišla svojim putem.', 'Računice tačno pokazuju gde je nula iskočila.', 'Bar su biseri dana dobili materijal.', 'Ponoć donosi nova pitanja i čist list.'],
 ];
 
 export const PEARL_KINDS = {

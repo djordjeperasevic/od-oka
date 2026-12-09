@@ -87,7 +87,7 @@ create table public.answers (
   factor numeric not null check (factor >= 1),
   direction smallint not null,          -- 1 previše, -1 premalo, 0 tačno
   points int not null,
-  tier smallint not null,               -- 0 Pogodak, 1 Tu negde, 2 Vozač GSP-a, 3 Ode u Surčin
+  tier smallint not null,               -- 0 Pogodak, 1 Tu negde, 2 Dobar red veličine, 3 Promašena nula
   is_replay boolean not null default false,
   created_at timestamptz not null default now(),
   unique (user_id, question_id)

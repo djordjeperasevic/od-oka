@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { TIERS, QUESTION_JOKES, missSentence, pick } from '@/lib/content';
+import { TIERS, QUESTION_JOKES, missSentence, pick, stampOf } from '@/lib/content';
 import { fmt, fmtShort } from '@/lib/format';
 import type { Reveal } from '@/lib/api/types';
 import { Icon, Logo, MenuButton } from './ui';
@@ -89,7 +89,7 @@ export default function RevealView({ r, seed, isLast, onNext }: { r: Reveal; see
             <div style={{ fontSize: 12, color: '#CFC6B6' }}>{r.unit}</div>
           </div>
         </div>
-        <span className="stamp stamp-in" style={{ fontSize: 34, color: stampColor, ['--rot' as string]: '-3deg' }}>{t.stamp}</span>
+        <span className="stamp stamp-in" style={{ fontSize: 34, color: stampColor, ['--rot' as string]: '-3deg' }}>{stampOf(r.tier, r.factor, r.direction)}</span>
         <p style={{ margin: '14px 0 0', fontSize: 15, lineHeight: 1.4 }}>{s.pre}<b>{s.bold}</b>{s.post}</p>
         <p style={{ margin: '6px 0 0', fontSize: 15, lineHeight: 1.4, fontStyle: 'italic' }}>{joke}</p>
       </div>
