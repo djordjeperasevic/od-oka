@@ -37,10 +37,10 @@ export const QUESTION_JOKES: string[][] = [
 ];
 
 export const DAY_TITLES = [
-  'Oko kao vaga',
-  'Tu negde, kako i treba',
-  'Red veličine pogođen',
-  'Nule su danas lutale',
+  'Kao baba so u sarmi: bez vage, a tačno',
+  'Kao majstor: rekao sutra, došao prekosutra',
+  'Kao „stižem za 5 minuta”, a stigao za pola sata',
+  'Zvao desetoro na slavu, došlo 150',
 ];
 
 export const DAY_JOKES: string[][] = [
