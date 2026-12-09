@@ -22,7 +22,7 @@ Bez Supabase ključeva sajt radi u **demo režimu**: sve se čuva u pregledaču,
    ```sql
    update app_config set launch_date = '2026-12-15';
    ```
-   Seed raspoređuje pitanja od tog dana. Ima 42 pitanja = 14 dana. Posle toga sajt prikazuje „Pitanja još kuvaju” dok ne dodaš nova.
+   Seed raspoređuje pitanja od tog dana. Ima 45 pitanja = 15 dana. Posle toga sajt prikazuje „Pitanja još kuvaju” dok ne dodaš nova.
 
 ### 2. Prijava (Authentication)
 - **Sign In / Providers → Anonymous sign-ins: uključi.** Bez ovoga igra ne radi bez naloga.
@@ -51,6 +51,15 @@ Sajt je čist statički izvoz (`out/`), pa radi i na Cloudflare Pages ili Netlif
 ## Pitanja
 
 Sva pitanja su u `data/questions.json`. Svako mora da ima jedinicu (`unit`) i računicu korak po korak (`steps`).
+
+**Stil pitanja** (po uzoru na fermi.gg):
+- Pravi svet, ne samo pretvaranje jedinica: industrija, sport, priroda, internet, istorija („Koliko putnika je prošlo kroz Surčin 2025?”).
+- Kratka udica pre pitanja ili u podnaslovu: zanimljiv podatak ili situacija koja te uvlači.
+- Apsurdna poređenja i preračunavanja („koliko slonova je težak Boing 747”, „koliko godina da odgledaš jedan dan YouTube-a”).
+- Mešavina: otprilike svaki dan jedno domaće (Srbija, Balkan), jedno svetsko i jedno iz tela, kuhinje ili svakodnevice.
+- Mora da može da se proceni glavom: nema čiste trivije bez načina da se dođe do broja.
+- Humor u podnaslovu, ne u odgovoru. Odgovor i koraci su precizni, sa izvorom.
+- Jedna kategorija ne sme dva puta istog dana, i ne više od jednog pitanja „koliko dana” dnevno.
 
 ```bash
 npm run seed       # pravi supabase/seed.sql iz data/questions.json
