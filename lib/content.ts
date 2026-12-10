@@ -6,7 +6,7 @@ export const TIERS = [
   { name: 'Pogodak', stamp: 'Pogodak!', range: 'promašaj do 1,5×', color: '#2E7D4F', dot: '#2E7D4F', banner: '#2E7D4F', ink: '#FFFDF8' },
   { name: 'Tu negde', stamp: 'Tu negde!', range: 'od 1,5× do 3×', color: '#E6B325', dot: '#E6B325', banner: '#F3C64B', ink: '#1D1F24' },
   { name: 'Dobar red veličine', stamp: 'Dobar red veličine!', range: 'od 3× do 10×', color: '#E07B2A', dot: '#E07B2A', banner: '#E07B2A', ink: '#1D1F24' },
-  { name: 'Promašena nula', stamp: 'Promašena nula!', range: 'preko 10×', color: '#C4401F', dot: '#C4401F', banner: '#C4401F', ink: '#FFFDF8' },
+  { name: 'Daleko', stamp: 'Daleko!', range: 'preko 10×', color: '#C4401F', dot: '#C4401F', banner: '#C4401F', ink: '#FFFDF8' },
 ] as const;
 
 export function tierOf(factor: number): Tier {
@@ -16,17 +16,21 @@ export function tierOf(factor: number): Tier {
   return 3;
 }
 
-const ZERO_WORDS = ['', 'jedna', 'dve', 'tri', 'četiri', 'pet', 'šest', 'sedam', 'osam', 'devet'];
+/**
+ * Duhoviti naslovi u kontekstu: zavise od toga koliko si promašio I u kom smeru.
+ * „Zvao desetoro, došlo 150” = rekao si premalo; „Spremio za 50, došlo petoro” = rekao si previše.
+ * [nivo][0 = premalo, 1 = previše]
+ */
+const STAMPS: [string, string][] = [
+  ['U rašlje!', 'U rašlje!'],
+  ['Malo uštedeo!', 'Malo zabiberio!'],
+  ['„Stižem za 5 minuta”!', 'Kao priča o ulovu!'],
+  ['Zvao 10, došlo 150!', 'Spremio za 50, došlo 5!'],
+];
 
-/** Natpis na pečatu posle pitanja. Za promašaj preko 10× kaže tačno koliko nula fali ili je višak. */
-export function stampOf(tier: Tier, factor: number, direction: number): string {
-  if (tier !== 3) return TIERS[tier].stamp;
-  const n = Math.max(1, Math.floor(Math.log10(factor)));
-  if (n === 1) return direction > 0 ? 'Nula viška!' : 'Fali jedna nula!';
-  const w = ZERO_WORDS[n] ?? String(n);
-  const few = n < 5;
-  const cap = w.charAt(0).toUpperCase() + w.slice(1);
-  return direction > 0 ? `${cap} ${few ? 'nule' : 'nula'} viška!` : `${few ? 'Fale' : 'Fali'} ${w} ${few ? 'nule' : 'nula'}!`;
+/** Natpis na pečatu posle pitanja. */
+export function stampOf(tier: Tier, _factor: number, direction: number): string {
+  return STAMPS[tier][direction > 0 ? 1 : 0];
 }
 
 export const QUESTION_JOKES: string[][] = [
@@ -36,12 +40,27 @@ export const QUESTION_JOKES: string[][] = [
   ['Jedna pretpostavka je povukla ceo broj sa sobom.', 'Pogrešan red veličine, pravi entuzijazam.', 'Hrabro. Netačno, ali hrabro.', 'Ovaj odgovor ide pravo u bisere dana.', 'Pogledaj računicu ispod: tačno se vidi gde je nula iskočila.'],
 ];
 
-export const DAY_TITLES = [
-  'U rašlje',
-  'Kao majstor: rekao sutra, došao prekosutra',
-  'Kao „stižem za 5 minuta”, a stigao za pola sata',
-  'Zvao desetoro na slavu, došlo 150',
+const DAY_TITLES: [string, string][] = [
+  ['U rašlje', 'U rašlje'],
+  ['Kao majstor: rekao sutra, došao prekosutra', 'Kao cena na buvljaku: malo naduvano'],
+  ['Kao „stižem za 5 minuta”, a stigao za pola sata', 'Kao ribolovac kad priča o ulovu'],
+  ['Zvao desetoro na slavu, došlo 150', 'Spremio za 50 gostiju, došlo petoro'],
 ];
+/** Ako smer nije poznat (stara baza bez migracije 0002), naslov bez smera. */
+const DAY_TITLES_NEUTRAL = ['U rašlje', 'Tu negde', 'Pravac dobar, adresa pogrešna', 'Nule su otišle svojim putem'];
+
+/** Titula dana. direction: >0 uglavnom previše, <0 uglavnom premalo, null nepoznato. */
+export function dayTitle(tier: Tier, direction: number | null): string {
+  if (direction === null || direction === 0) return DAY_TITLES_NEUTRAL[tier];
+  return DAY_TITLES[tier][direction > 0 ? 1 : 0];
+}
+
+/** Smer celog dana: na koju stranu si više promašivao (po redu veličine). */
+export function dayDirection(rows: { factor: number; direction?: number }[]): number | null {
+  if (rows.some((r) => r.direction === undefined)) return null;
+  const sum = rows.reduce((a, r) => a + Math.sign(r.direction!) * Math.log10(Math.max(r.factor, 1)), 0);
+  return sum > 0 ? 1 : sum < 0 ? -1 : 0;
+}
 
 export const DAY_JOKES: string[][] = [
   ['U proseku si promašio manje od 1,5×. To se zove osećaj za brojke.', 'Danas si procenjivao kao da imaš vagu u oku.', 'Ovakav dan se deli bez objašnjenja.', 'Bliže od ovoga se ne procenjuje, samo meri.', 'Fermi bi ti danas dao da vodiš čas.'],

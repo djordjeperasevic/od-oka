@@ -72,7 +72,7 @@ export interface DaySummary {
   players: number;
   histogram: number[];
   my_bucket: number;
-  rows: { position: number; short_title: string; factor: number; tier: Tier; points: number; question_id: string }[];
+  rows: { position: number; short_title: string; factor: number; tier: Tier; points: number; question_id: string; direction?: number }[];
 }
 
 export interface Leaderboard {

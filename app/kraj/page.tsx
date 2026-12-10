@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useState } from 'react';
 import { Countdown, ErrorBox, Icon, Loading, Logo, MenuButton, Rings } from '@/components/ui';
-import { DAY_JOKES, DAY_TITLES, TIERS, pick } from '@/lib/content';
+import { DAY_JOKES, TIERS, dayDirection, dayTitle, pick } from '@/lib/content';
 import { shortDate } from '@/lib/date';
 import { fmt, fmtFactor } from '@/lib/format';
 import { useApp, useData } from '@/lib/store';
@@ -11,6 +11,12 @@ import type { DaySummary } from '@/lib/api/types';
 import { drawShareCard, shareOrDownload } from '@/lib/shareImage';
 
 export default function Page() { return <Suspense fallback={<Loading h={500} />}><Kraj /></Suspense>; }
+
+/** Šta se desilo na pitanju: pogodak, previše ili premalo. */
+function rowLabel(r: { tier: number; direction?: number }) {
+  if (r.direction === undefined) return TIERS[r.tier].name;
+  return r.tier === 0 || r.direction === 0 ? 'Pogodak' : r.direction > 0 ? 'Previše' : 'Premalo';
+}
 
 const SQUARES = ['🟩', '🟨', '🟧', '🟥'];
 
@@ -34,7 +40,7 @@ function Summary({ s, seed }: { s: DaySummary; seed: string }) {
   const streak = s.is_replay ? 0 : me?.streak ?? 0;
   const [imgBusy, setImgBusy] = useState(false);
   const t = TIERS[s.tier];
-  const title = DAY_TITLES[s.tier];
+  const title = dayTitle(s.tier, dayDirection(s.rows));
   const joke = pick(DAY_JOKES[s.tier], seed + s.date);
   const filled = Math.round(s.percentile / 5);
   const alone = s.players <= 1;
@@ -54,12 +60,12 @@ function Summary({ s, seed }: { s: DaySummary; seed: string }) {
     setImgBusy(true);
     try {
       const blob = await drawShareCard({
-        dayNumber: s.day_number, dateLabel: shortDate(s.date), tier: s.tier, streak,
+        dayNumber: s.day_number, dateLabel: shortDate(s.date), tier: s.tier, title, streak,
         // „bolji od 0%” nema smisla, tada (i kad je igrač sam) pokaži poene
         ...(alone || s.percentile < 1
           ? { lead: s.is_replay ? 'U reprizi sam skupio' : 'Danas sam skupio', headline: `${s.points} od 300 poena` }
           : { lead: s.is_replay ? 'U reprizi sam bio' : 'Danas sam bio', headline: `bolji od ${s.percentile}% igrača` }),
-        rows: s.rows.map((r) => ({ tier: r.tier, factor: fmtFactor(r.factor) })),
+        rows: s.rows.map((r) => ({ tier: r.tier, factor: fmtFactor(r.factor), label: rowLabel(r) })),
         host: location.host,
       });
       const how = await shareOrDownload(blob, `od-oka-${s.day_number}.png`, shareText);
@@ -126,7 +132,7 @@ function Summary({ s, seed }: { s: DaySummary; seed: string }) {
               <div key={r.question_id} style={{ height: 48, padding: '0 14px', background: 'var(--card)', border: '1px solid var(--line)', borderRadius: 14, display: 'flex', alignItems: 'center', gap: 12, fontSize: 14 }}>
                 <span className="dot" style={{ background: TIERS[r.tier].dot }} />
                 <span style={{ flex: 1, fontWeight: 600, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{r.short_title}</span>
-                <span className="mute">{TIERS[r.tier].name}</span>
+                <span className="mute">{rowLabel(r)}</span>
                 <span style={{ minWidth: 52, textAlign: 'right', fontWeight: 700 }}>{fmtFactor(r.factor)}</span>
               </div>
             ))}
