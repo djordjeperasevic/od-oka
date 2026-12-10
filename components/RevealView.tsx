@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { TIERS, QUESTION_JOKES, missSentence, pick } from '@/lib/content';
+import { TIERS, missSentence, questionJoke } from '@/lib/content';
 import { fmt, fmtShort } from '@/lib/format';
 import type { Reveal } from '@/lib/api/types';
 import { Icon, Logo, MenuButton } from './ui';
@@ -93,7 +93,7 @@ function Spread({ spread, mine, players, replay }: { spread: number[]; mine: num
 
 export default function RevealView({ r, seed, isLast, onNext }: { r: Reveal; seed: string; isLast: boolean; onNext: () => void }) {
   const t = TIERS[r.tier];
-  const joke = pick(QUESTION_JOKES[r.tier], seed + r.question_id);
+  const joke = questionJoke(r.tier, seed + r.question_id);
   const s = missSentence(r.factor, r.direction);
   const count = useCountUp(r.answer);
   const dim = t.ink === '#1D1F24' ? 'rgba(29,31,36,.18)' : 'rgba(255,253,248,.3)';

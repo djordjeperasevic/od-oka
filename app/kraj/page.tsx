@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useState } from 'react';
 import { Countdown, ErrorBox, Icon, Loading, Logo, MenuButton, Rings } from '@/components/ui';
-import { DAY_JOKES, DAY_TITLES, TIERS, pick } from '@/lib/content';
+import { DAY_TITLES, TIERS, dayJoke } from '@/lib/content';
 import { shortDate } from '@/lib/date';
 import { fmt, fmtFactor } from '@/lib/format';
 import { useApp, useData } from '@/lib/store';
@@ -35,7 +35,7 @@ function Summary({ s, seed }: { s: DaySummary; seed: string }) {
   const [imgBusy, setImgBusy] = useState(false);
   const t = TIERS[s.tier];
   const title = DAY_TITLES[s.tier];
-  const joke = pick(DAY_JOKES[s.tier], seed + s.date);
+  const joke = dayJoke(s.tier, seed + s.date);
   const filled = Math.round(s.percentile / 5);
   const alone = s.players <= 1;
   const max = Math.max(...s.histogram, 1);
