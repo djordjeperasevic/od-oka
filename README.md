@@ -91,7 +91,7 @@ Stripe ne radi sa firmama iz Srbije; realne opcije su Paddle ili Lemon Squeezy (
 
 Logika igre (poeni, ocene, procenat igrača, rang, biseri, lige, prebacivanje rezultata sa uređaja na nalog) je u SQL funkcijama u `supabase/migrations/0001_init.sql`. Tačan odgovor nikad ne stiže u pregledač pre nego što igrač pogodi.
 
-**Poeni:** 1× = 100, 2× = 85, 10× = 50, 100× i više = 0. **Ocene:** Pogodak do 1,5×, Tu negde do 3×, Promašio stanicu do 10×, Ode u Surčin preko 10×.
+**Poeni:** 1× = 100, 2× = 85, 10× = 50, 100× i više = 0. **Ocene (likovi):** Inženjer do 1,5×, Majstor od oka do 3×, Komšija stručnjak do 10×, Tetka sa Fejsbuka preko 10×.
 
 ## Još nije urađeno
 - Prava naplata (vidi gore).
