@@ -145,7 +145,7 @@ export class DemoApi implements Api {
     return wait({
       date: d, day_number: this.dayNumber(d), points: pts, geo_factor: geo, tier: tierOf(geo), is_replay: mine.some(([, a]) => a.is_replay),
       percentile: Math.round((100 * below) / FAKE_N), players, histogram: hist.map((h) => Math.round(h * scale)), my_bucket: bucket(geo),
-      rows: mine.map(([id, a]) => { const q = this.q(id)!; return { position: q.position, short_title: q.short_title, factor: a.factor, tier: a.tier, points: a.points, question_id: id, direction: a.direction }; }).sort((x, y) => x.position - y.position),
+      rows: mine.map(([id, a]) => { const q = this.q(id)!; return { position: q.position, short_title: q.short_title, factor: a.factor, tier: a.tier, points: a.points, question_id: id, direction: a.direction, guess: a.guess, answer: q.answer, unit: q.unit }; }).sort((x, y) => x.position - y.position),
     });
   }
 

@@ -39,7 +39,7 @@ begin
     'spread', to_jsonb(spread), 'my_spread', mine);
 end $$;
 
--- day_summary sada vraća i smer (direction) za svako pitanje, da titula dana bude u kontekstu
+-- day_summary sada vraća i smer (direction), procenu, tačan odgovor i jedinicu za svako pitanje, da titula dana bude u kontekstu
 -- (npr. „Zvao desetoro na slavu, došlo 150” samo kad si rekao premalo).
 create or replace function public.day_summary(p_date date default null) returns jsonb
 language plpgsql stable security definer set search_path = public as $$
@@ -66,7 +66,8 @@ begin
     'percentile', case when others > 0 then round(100.0 * better / others) else 100 end,
     'players', others + 1, 'histogram', to_jsonb(hist), 'my_bucket', my_bucket,
     'rows', (select jsonb_agg(jsonb_build_object('position', q.position, 'short_title', q.short_title,
-               'factor', round(a.factor, 2), 'tier', a.tier, 'points', a.points, 'question_id', q.id, 'direction', a.direction) order by q.position)
+               'factor', round(a.factor, 2), 'tier', a.tier, 'points', a.points, 'question_id', q.id, 'direction', a.direction,
+               'guess', a.guess, 'answer', q.answer, 'unit', q.unit) order by q.position)
              from answers a join questions q on q.id = a.question_id where a.user_id = uid and a.play_date = d));
 end $$;
 

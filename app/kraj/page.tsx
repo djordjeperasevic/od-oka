@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useState } from 'react';
 import { Countdown, ErrorBox, Icon, Loading, Logo, MenuButton, Rings } from '@/components/ui';
-import { DAY_JOKES, TIERS, dayDirection, dayTitle, pick } from '@/lib/content';
+import { DAY_JOKES, TIERS, dayTitle, pick } from '@/lib/content';
 import { shortDate } from '@/lib/date';
 import { fmt, fmtFactor } from '@/lib/format';
 import { useApp, useData } from '@/lib/store';
@@ -40,7 +40,7 @@ function Summary({ s, seed }: { s: DaySummary; seed: string }) {
   const streak = s.is_replay ? 0 : me?.streak ?? 0;
   const [imgBusy, setImgBusy] = useState(false);
   const t = TIERS[s.tier];
-  const title = dayTitle(s.tier, dayDirection(s.rows));
+  const title = dayTitle(s.rows);
   const joke = pick(DAY_JOKES[s.tier], seed + s.date);
   const filled = Math.round(s.percentile / 5);
   const alone = s.players <= 1;
@@ -112,7 +112,7 @@ function Summary({ s, seed }: { s: DaySummary; seed: string }) {
             </div>
           </>
         )}
-        <span className="stamp stamp-in" style={{ maxWidth: 300, margin: '20px auto 0', padding: '9px 18px 11px', fontSize: 24, lineHeight: 1.1, ['--rot' as string]: '2deg' }}>{title}</span>
+        <span className="stamp stamp-in" style={{ maxWidth: 360, margin: '20px auto 0', padding: '10px 18px 12px', fontSize: 19, lineHeight: 1.2, ['--rot' as string]: '2deg' }}>{title}</span>
         <p style={{ margin: '14px 0 0', textAlign: 'center', fontSize: 15, fontStyle: 'italic' }}>{joke}</p>
       </div>
       <div className="side">

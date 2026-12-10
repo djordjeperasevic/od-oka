@@ -63,26 +63,26 @@ export async function drawShareCard(s: ShareCard): Promise<Blob> {
   do { c.font = `800 ${hs}px "Bricolage Grotesque", sans-serif`; hs -= 4; } while (hs > 60 && c.measureText(s.headline).width > W - 160);
   c.fillText(fit(c, s.headline, W - 160), 80, 400);
 
-  // pečat sa ocenom (do dva reda)
-  c.font = '800 48px "Bricolage Grotesque", sans-serif';
+  // pečat sa ocenom (do tri reda)
+  c.font = '800 42px "Bricolage Grotesque", sans-serif';
   const words = s.title.split(' '); const lines: string[] = [''];
   for (const w of words) {
     const tryLine = lines[lines.length - 1] ? lines[lines.length - 1] + ' ' + w : w;
     if (c.measureText(tryLine).width > W - 240 && lines[lines.length - 1]) lines.push(w); else lines[lines.length - 1] = tryLine;
   }
-  const shown = lines.slice(0, 2); if (lines.length > 2) shown[1] = fit(c, shown[1] + ' ' + lines.slice(2).join(' '), W - 240);
-  const sw = Math.max(...shown.map((l) => c.measureText(l).width)) + 64, sh = 28 + shown.length * 56;
+  const shown = lines.slice(0, 3); if (lines.length > 3) shown[2] = fit(c, shown[2] + ' ' + lines.slice(3).join(' '), W - 240);
+  const sw = Math.max(...shown.map((l) => c.measureText(l).width)) + 64, sh = 28 + shown.length * 50;
   c.save();
   c.translate(80, 450); c.rotate(-0.03);
   c.fillStyle = ink === '#1D1F24' ? '#FFFDF8' : '#1D1F24';
   roundRect(c, 0, 0, sw, sh, 16); c.fill();
   c.lineWidth = 5; c.strokeStyle = ink === '#1D1F24' ? '#1D1F24' : '#FFFDF8'; c.stroke();
   c.fillStyle = ink === '#1D1F24' ? '#1D1F24' : '#FFFDF8';
-  shown.forEach((l, i) => c.fillText(l, 32, 66 + i * 56));
+  shown.forEach((l, i) => c.fillText(l, 32, 62 + i * 50));
   c.restore();
 
   // tri pitanja
-  let y = 650;
+  let y = 666;
   for (const r of s.rows) {
     c.fillStyle = '#FFFDF8';
     roundRect(c, 80, y, W - 160, 96, 24); c.fill();
@@ -95,7 +95,7 @@ export async function drawShareCard(s: ShareCard): Promise<Blob> {
     const fw = c.measureText(r.factor).width;
     c.textAlign = 'left'; c.font = '600 34px Inter, sans-serif';
     c.fillText(fit(c, r.label, W - 160 - 120 - fw - 70), 184, y + 60);
-    y += 116;
+    y += 108;
   }
 
   // dno

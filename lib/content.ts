@@ -1,3 +1,4 @@
+import { fmtShort } from './format';
 // Ocene, fore i titule — izvor: dokument „Od oka — ocene i fore”
 
 export type Tier = 0 | 1 | 2 | 3;
@@ -40,26 +41,28 @@ export const QUESTION_JOKES: string[][] = [
   ['Jedna pretpostavka je povukla ceo broj sa sobom.', 'Pogrešan red veličine, pravi entuzijazam.', 'Hrabro. Netačno, ali hrabro.', 'Ovaj odgovor ide pravo u bisere dana.', 'Pogledaj računicu ispod: tačno se vidi gde je nula iskočila.'],
 ];
 
-const DAY_TITLES: [string, string][] = [
-  ['U rašlje', 'U rašlje'],
-  ['Kao majstor: rekao sutra, došao prekosutra', 'Kao cena na buvljaku: malo naduvano'],
-  ['Kao „stižem za 5 minuta”, a stigao za pola sata', 'Kao ribolovac kad priča o ulovu'],
-  ['Zvao desetoro na slavu, došlo 150', 'Spremio za 50 gostiju, došlo petoro'],
+/**
+ * Titula dana: jedna duhovita rečenica o najvećem promašaju dana, sa imenom pitanja,
+ * da se vidi na šta se fora odnosi. [nivo][0 = premalo, 1 = previše]
+ */
+const DAY_LINES: [string, string][] = [
+  ['', ''],
+  ['Kao majstor: rekao sutra, došao prekosutra.', 'Malo naduvano, kao cena na buvljaku.'],
+  ['Kao „stižem za 5 minuta”, a stigao za pola sata.', 'Kao ribolovac kad priča o ulovu.'],
+  ['Kao da si zvao desetoro na slavu, a došlo 150.', 'Kao da si spremio za 50 gostiju, a došlo petoro.'],
 ];
-/** Ako smer nije poznat (stara baza bez migracije 0002), naslov bez smera. */
-const DAY_TITLES_NEUTRAL = ['U rašlje', 'Tu negde', 'Pravac dobar, adresa pogrešna', 'Nule su otišle svojim putem'];
+const DAY_LINES_NEUTRAL = ['', 'Tu negde, ali ne baš.', 'Pravac dobar, adresa pogrešna.', 'Nule su otišle svojim putem.'];
 
-/** Titula dana. direction: >0 uglavnom previše, <0 uglavnom premalo, null nepoznato. */
-export function dayTitle(tier: Tier, direction: number | null): string {
-  if (direction === null || direction === 0) return DAY_TITLES_NEUTRAL[tier];
-  return DAY_TITLES[tier][direction > 0 ? 1 : 0];
-}
-
-/** Smer celog dana: na koju stranu si više promašivao (po redu veličine). */
-export function dayDirection(rows: { factor: number; direction?: number }[]): number | null {
-  if (rows.some((r) => r.direction === undefined)) return null;
-  const sum = rows.reduce((a, r) => a + Math.sign(r.direction!) * Math.log10(Math.max(r.factor, 1)), 0);
-  return sum > 0 ? 1 : sum < 0 ? -1 : 0;
+/** Titula dana iz redova: najveći promašaj, imenovan, sa forom koja odgovara smeru. */
+export function dayTitle(rows: { factor: number; tier: Tier; short_title: string; direction?: number; guess?: number; answer?: number; unit?: string }[]): string {
+  const worst = rows.reduce((w, r) => (r.factor > w.factor ? r : w), rows[0]);
+  if (!worst || worst.tier === 0) return 'Sva tri pitanja u rašlje. Ovo se deli bez objašnjenja.';
+  const line = worst.direction === undefined || worst.direction === 0
+    ? DAY_LINES_NEUTRAL[worst.tier]
+    : DAY_LINES[worst.tier][worst.direction > 0 ? 1 : 0];
+  if (worst.guess === undefined || worst.answer === undefined) return `${worst.short_title}: ${line}`;
+  // npr. „Malina za izvoz: rekao si 500, a tačno je 28,5 mlrd malina. Kao da si zvao desetoro na slavu, a došlo 150.”
+  return `${worst.short_title}: rekao si ${fmtShort(worst.guess)}, a tačno je ${fmtShort(worst.answer)}${worst.unit ? ` ${worst.unit}` : ""}. ${line}`;
 }
 
 export const DAY_JOKES: string[][] = [
