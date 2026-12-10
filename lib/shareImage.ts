@@ -5,8 +5,6 @@ export interface ShareCard {
   dateLabel: string;
   lead: string;          // npr. „Danas sam skupio”
   headline: string;      // npr. „212 od 300 poena”
-  title: string;         // ocena dana (ime nivoa, npr. „Tu negde”)
-  note: string | null;   // npr. „Bolji od 73% igrača” (samo kad ima smisla)
   tier: Tier;
   rows: { tier: Tier; factor: string }[];
   streak: number;
@@ -59,32 +57,13 @@ export async function drawShareCard(s: ShareCard): Promise<Blob> {
   // naslov
   c.textBaseline = 'alphabetic';
   c.font = '600 44px Inter, sans-serif';
-  c.fillText(s.lead, 80, 290);
+  c.fillText(s.lead, 80, 300);
   let hs = 112;
   do { c.font = `800 ${hs}px "Bricolage Grotesque", sans-serif`; hs -= 4; } while (hs > 60 && c.measureText(s.headline).width > W - 160);
-  c.fillText(fit(c, s.headline, W - 160), 80, 400);
-
-  // pečat sa ocenom (do dva reda)
-  c.font = '800 48px "Bricolage Grotesque", sans-serif';
-  const words = s.title.split(' '); const lines: string[] = [''];
-  for (const w of words) {
-    const tryLine = lines[lines.length - 1] ? lines[lines.length - 1] + ' ' + w : w;
-    if (c.measureText(tryLine).width > W - 240 && lines[lines.length - 1]) lines.push(w); else lines[lines.length - 1] = tryLine;
-  }
-  const shown = lines.slice(0, 2); if (lines.length > 2) shown[1] = fit(c, shown[1] + ' ' + lines.slice(2).join(' '), W - 240);
-  const sw = Math.max(...shown.map((l) => c.measureText(l).width)) + 64, sh = 28 + shown.length * 56;
-  c.save();
-  c.translate(80, 450); c.rotate(-0.03);
-  c.fillStyle = ink === '#1D1F24' ? '#FFFDF8' : '#1D1F24';
-  roundRect(c, 0, 0, sw, sh, 16); c.fill();
-  c.lineWidth = 5; c.strokeStyle = ink === '#1D1F24' ? '#1D1F24' : '#FFFDF8'; c.stroke();
-  c.fillStyle = ink === '#1D1F24' ? '#1D1F24' : '#FFFDF8';
-  shown.forEach((l, i) => c.fillText(l, 32, 66 + i * 56));
-  c.restore();
-  if (s.note) { c.fillStyle = ink; c.font = '700 36px Inter, sans-serif'; c.fillText(fit(c, s.note, W - 160), 80, 600); }
+  c.fillText(fit(c, s.headline, W - 160), 80, 420);
 
   // tri pitanja
-  let y = 650;
+  let y = 560;
   for (const r of s.rows) {
     c.fillStyle = '#FFFDF8';
     roundRect(c, 80, y, W - 160, 96, 24); c.fill();

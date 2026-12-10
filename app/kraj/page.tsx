@@ -54,11 +54,11 @@ function Summary({ s, seed }: { s: DaySummary; seed: string }) {
     setImgBusy(true);
     try {
       const blob = await drawShareCard({
-        dayNumber: s.day_number, dateLabel: shortDate(s.date), tier: s.tier, title: `Dan: ${t.name}`, streak,
-        lead: s.is_replay ? 'U reprizi sam skupio' : 'Danas sam skupio',
-        headline: `${s.points} od 300 poena`,
-        // procenat samo kad je pohvala; „bolji od 0%” ne deli niko
-        note: !alone && s.percentile >= 50 ? `Bolji od ${s.percentile}% igrača` : null,
+        dayNumber: s.day_number, dateLabel: shortDate(s.date), tier: s.tier, streak,
+        // „bolji od 0%” nema smisla, tada (i kad je igrač sam) pokaži poene
+        ...(alone || s.percentile < 1
+          ? { lead: s.is_replay ? 'U reprizi sam skupio' : 'Danas sam skupio', headline: `${s.points} od 300 poena` }
+          : { lead: s.is_replay ? 'U reprizi sam bio' : 'Danas sam bio', headline: `bolji od ${s.percentile}% igrača` }),
         rows: s.rows.map((r) => ({ tier: r.tier, factor: fmtFactor(r.factor) })),
         host: location.host,
       });
