@@ -3,9 +3,10 @@ import { TIERS, type Tier } from './content';
 export interface ShareCard {
   dayNumber: number;
   dateLabel: string;
-  lead: string;          // npr. „Danas sam bio”
-  headline: string;      // npr. „bolji od 73% igrača”
-  title: string;         // ocena dana
+  lead: string;          // npr. „Danas sam skupio”
+  headline: string;      // npr. „212 od 300 poena”
+  title: string;         // ocena dana (ime nivoa, npr. „Tu negde”)
+  note: string | null;   // npr. „Bolji od 73% igrača” (samo kad ima smisla)
   tier: Tier;
   rows: { tier: Tier; factor: string }[];
   streak: number;
@@ -80,6 +81,7 @@ export async function drawShareCard(s: ShareCard): Promise<Blob> {
   c.fillStyle = ink === '#1D1F24' ? '#1D1F24' : '#FFFDF8';
   shown.forEach((l, i) => c.fillText(l, 32, 66 + i * 56));
   c.restore();
+  if (s.note) { c.fillStyle = ink; c.font = '700 36px Inter, sans-serif'; c.fillText(fit(c, s.note, W - 160), 80, 600); }
 
   // tri pitanja
   let y = 650;
