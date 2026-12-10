@@ -19,8 +19,11 @@ export class SupabaseApi implements Api {
 
   constructor(url: string, key: string) {
     this.sb = createClient(url, key, {
-      // Link iz mejla obrađujemo sami u init(), pre bilo čega drugog (vidi handleAuthRedirect)
-      auth: { flowType: 'pkce', persistSession: true, detectSessionInUrl: false, autoRefreshToken: true },
+      // Link iz mejla obrađujemo sami u init(), pre bilo čega drugog (vidi handleAuthRedirect).
+      // 'implicit': link iz podrazumevanog Supabase mejla vraća tokene u adresi, pa prijava radi
+      // i kad se link otvori u drugom pregledaču ili u Gmail aplikaciji (PKCE radi samo u istom pregledaču,
+      // a sopstveni šablon mejla traži sopstveni SMTP).
+      auth: { flowType: 'implicit', persistSession: true, detectSessionInUrl: false, autoRefreshToken: true },
     });
     this.url = url; this.key = key;
   }
@@ -30,7 +33,8 @@ export class SupabaseApi implements Api {
   /**
    * Povratak sa linka za prijavu. Podržava:
    *  - ?token_hash=…&type=email  (naš šablon mejla; radi i kad se link otvori u drugom pregledaču, npr. u Gmail aplikaciji)
-   *  - ?code=…                   (PKCE, podrazumevani Supabase šablon i Google; radi samo u istom pregledaču)
+   *  - #access_token=…&refresh_token=…  (implicit, podrazumevani Supabase šablon i Google)
+   *  - ?code=…                   (PKCE, stari linkovi; radi samo u istom pregledaču)
    *  - ?error_description=… ili #error_description=…  (istekao ili već iskorišćen link)
    * Posle obrade parametri se brišu iz adrese.
    */
@@ -39,14 +43,18 @@ export class SupabaseApi implements Api {
     const hash = new URLSearchParams(u.hash.replace(/^#/, ''));
     const q = (k: string) => u.searchParams.get(k) ?? hash.get(k);
     const tokenHash = q('token_hash'), type = q('type'), code = q('code'), errDesc = q('error_description');
-    if (!tokenHash && !code && !errDesc) return;
+    const access = hash.get('access_token'), refresh = hash.get('refresh_token');
+    if (!tokenHash && !code && !errDesc && !access) return;
     const clean = () => {
       for (const k of ['token_hash', 'type', 'code', 'error', 'error_code', 'error_description']) u.searchParams.delete(k);
       history.replaceState(history.state, '', u.pathname + (u.search || '') );
     };
     try {
       if (errDesc) throw new Error(errDesc);
-      if (tokenHash) {
+      if (access && refresh) {
+        const { error } = await this.sb.auth.setSession({ access_token: access, refresh_token: refresh });
+        if (error) throw error;
+      } else if (tokenHash) {
         const { error } = await this.sb.auth.verifyOtp({ token_hash: tokenHash, type: (type as 'email' | 'signup' | 'magiclink') || 'email' });
         if (error) throw error;
       } else if (code) {

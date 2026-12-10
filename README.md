@@ -30,7 +30,7 @@ Bez Supabase ključeva sajt radi u **demo režimu**: sve se čuva u pregledaču,
 - **Google:** uključi i unesi Client ID / Secret (dok nije uključen, sajt ne prikazuje dugme).
 - **Apple:** za sada isključen (traži Apple Developer nalog, 99 USD godišnje). Kad ga uključiš u Supabase-u, dugme se pojavi samo.
 - **URL Configuration (obavezno, inače link iz mejla vodi na localhost):** *Site URL* = adresa sajta (sada `https://od-oka-livid.vercel.app`, kasnije tvoj domen), a u *Redirect URLs* dodaj `https://od-oka-livid.vercel.app/**` i `http://localhost:3000/**`. Kad pređeš na svoj domen, promeni Site URL i dodaj i njega.
-- **Email Templates:** *Magic Link* i *Confirm signup* → nalepi `supabase/templates/*.html`, naslov „Tvoj link za Od oka”. Naši šabloni šalju `token_hash` link, pa prijava radi i kad se link otvori u Gmail aplikaciji ili drugom pregledaču (podrazumevani Supabase šablon radi samo u istom pregledaču).
+- **Email Templates:** *Magic Link* i *Confirm signup* → nalepi `supabase/templates/*.html`, naslov „Tvoj link za Od oka”. Menjanje šablona traži sopstveni SMTP (vidi ispod). Prijava radi i sa podrazumevanim engleskim šablonom, u bilo kom pregledaču.
 - **Google:** dugme „Nastavi preko Google-a” se samo pojavi kad je Google uključen ovde; dok nije, vidi se samo prijava imejlom.
 - **Preporuka:** *Attack Protection → CAPTCHA* (Cloudflare Turnstile), jer anonimne prijave mogu da se zloupotrebe.
 - Za pravo slanje mejlova podesi svoj SMTP (npr. Resend) u *Authentication → SMTP*. Ugrađeni Supabase SMTP šalje samo nekoliko mejlova na sat.
