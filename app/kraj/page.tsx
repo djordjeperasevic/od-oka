@@ -8,6 +8,7 @@ import { shortDate } from '@/lib/date';
 import { fmt, fmtFactor } from '@/lib/format';
 import { useApp, useData } from '@/lib/store';
 import type { DaySummary } from '@/lib/api/types';
+import { drawShareCard, shareOrDownload } from '@/lib/shareImage';
 
 export default function Page() { return <Suspense fallback={<Loading h={500} />}><Kraj /></Suspense>; }
 
@@ -27,7 +28,11 @@ function Kraj() {
 }
 
 function Summary({ s, seed }: { s: DaySummary; seed: string }) {
-  const { toast } = useApp();
+  const { toast, me, refresh } = useApp();
+  // niz se menja čim se završi dan, pa osveži podatke o igraču
+  useEffect(() => { refresh().catch(() => {}); }, [refresh]);
+  const streak = s.is_replay ? 0 : me?.streak ?? 0;
+  const [imgBusy, setImgBusy] = useState(false);
   const t = TIERS[s.tier];
   const title = DAY_TITLES[s.tier];
   const joke = pick(DAY_JOKES[s.tier], seed + s.date);
@@ -43,6 +48,22 @@ function Summary({ s, seed }: { s: DaySummary; seed: string }) {
       await navigator.clipboard.writeText(shareText);
       setCopied(true); setTimeout(() => setCopied(false), 2200);
     } catch (e) { if ((e as Error).name !== 'AbortError') toast('Kopiranje nije uspelo. Označi tekst i kopiraj ručno.'); }
+  }
+
+  async function shareImage() {
+    setImgBusy(true);
+    try {
+      const blob = await drawShareCard({
+        dayNumber: s.day_number, dateLabel: shortDate(s.date), tier: s.tier, title, streak,
+        lead: alone ? (s.is_replay ? 'U reprizi sam skupio' : 'Danas sam skupio') : (s.is_replay ? 'U reprizi sam bio' : 'Danas sam bio'),
+        headline: alone ? `${s.points} poena` : `bolji od ${s.percentile}% igrača`,
+        rows: s.rows.map((r) => ({ tier: r.tier, factor: fmtFactor(r.factor) })),
+        host: location.host,
+      });
+      const how = await shareOrDownload(blob, `od-oka-${s.day_number}.png`, shareText);
+      if (how === 'downloaded') toast('Slika je sačuvana.');
+    } catch (e) { if ((e as Error).name !== 'AbortError') toast('Slika nije uspela. Probaj tekst.'); }
+    finally { setImgBusy(false); }
   }
 
   return (
@@ -89,6 +110,15 @@ function Summary({ s, seed }: { s: DaySummary; seed: string }) {
       <div className="side">
 
         <div className="stack grow" style={{ padding: '18px 20px 28px' }}>
+          {streak > 0 && (
+            <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 12, padding: '10px 14px', background: 'var(--ink)', color: '#FFFDF8', borderRadius: 16 }}>
+              <Icon.flame size={26} />
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <div className="display" style={{ fontSize: 20, lineHeight: 1.1 }}>{streak} {streak === 1 ? 'dan' : 'dana'} zaredom</div>
+                <div style={{ fontSize: 13, color: '#CFC6B6' }}>{streak === 1 ? 'Dođi sutra da niz krene.' : 'Ne prekidaj niz, nova pitanja su u ponoć.'}</div>
+              </div>
+            </div>
+          )}
           <div className="stack" style={{ gap: 6 }}>
             {s.rows.map((r) => (
               <div key={r.question_id} style={{ height: 48, padding: '0 14px', background: 'var(--card)', border: '1px solid var(--line)', borderRadius: 14, display: 'flex', alignItems: 'center', gap: 12, fontSize: 14 }}>
@@ -128,6 +158,9 @@ function Summary({ s, seed }: { s: DaySummary; seed: string }) {
             </button>
             <Link href="/rang/" className="btn btn-outline" style={{ flex: 1, height: 56 }}>Rang lista</Link>
           </div>
+          <button onClick={shareImage} disabled={imgBusy} className="btn btn-outline" style={{ marginTop: 10, height: 48, fontSize: 15 }}>
+            {imgBusy ? 'Pravim sliku…' : 'Podeli kao sliku'}
+          </button>
           <p className="center small mute" style={{ margin: '12px 0 0' }}>Nova pitanja za <Countdown /></p>
         </div>
       </div>

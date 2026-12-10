@@ -17,7 +17,7 @@ Bez Supabase ključeva sajt radi u **demo režimu**: sve se čuva u pregledaču,
 
 ### 1. Supabase projekat
 1. Napravi projekat na [supabase.com](https://supabase.com) — region **Frankfurt (eu-central-1)**, zbog GDPR-a i brzine.
-2. **SQL Editor** → nalepi i pokreni `supabase/migrations/0001_init.sql`.
+2. **SQL Editor** → nalepi i pokreni `supabase/migrations/0001_init.sql`, pa `0002_raspodela_procena.sql` (grafikon „Kako su svi pogađali”).
 3. U istom editoru podesi prvi dan igre (dan #1), pa pokreni `supabase/seed.sql`:
    ```sql
    update app_config set launch_date = '2026-12-15';

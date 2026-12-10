@@ -18,7 +18,8 @@ export const metadata: Metadata = {
   title: 'Od oka — dnevna igra procene',
   description: 'Tri pitanja dnevno. Proceni od oka, vidi koliko si promašio i uporedi se sa celom Srbijom.',
   openGraph: { title: 'Od oka', description: 'Pogađaj odokativno. Tri nova pitanja svakog dana u ponoć.', locale: 'sr_RS', type: 'website' },
-  icons: { icon: '/favicon.svg' },
+  icons: { icon: '/favicon.svg', apple: '/apple-touch-icon.png' },
+  appleWebApp: { capable: true, title: 'Od oka', statusBarStyle: 'default' },
 };
 
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#C4401F' };
