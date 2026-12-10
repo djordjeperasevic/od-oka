@@ -11,15 +11,26 @@ export function fmt(n: number, maxDecimals = 1): string {
 }
 
 /** Kratko, za velike brojeve: 2,5 mil, 1,3 mlrd */
+const SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+/** Ogromni brojevi kao 6,3·10¹⁹, da ne razvale raspored */
+export function fmtSci(n: number): string {
+  const e = Math.floor(Math.log10(Math.abs(n)));
+  let m = Math.round((n / Math.pow(10, e)) * 10) / 10, ex = e;
+  if (Math.abs(m) >= 10) { m /= 10; ex++; }
+  return `${fmt(m, 1)}·10${String(ex).split('').map((c) => (c === '-' ? '⁻' : SUP[Number(c)])).join('')}`;
+}
+
 export function fmtShort(n: number): string {
   const a = Math.abs(n);
+  if (a >= 1e15) return fmtSci(n);
   if (a >= 1e12) return fmt(n / 1e12, 1) + ' bil';
   if (a >= 1e9) return fmt(n / 1e9, 1) + ' mlrd';
-  if (a >= 1e7) return fmt(n / 1e6, 1) + ' mil';
+  if (a >= 1e6) return fmt(n / 1e6, 1) + ' mil';
   return fmt(n);
 }
 
 export function fmtFactor(f: number): string {
+  if (f >= 1e5) return fmtSci(f) + '×';
   return (f < 10 ? fmt(Math.round(f * 10) / 10, 1) : fmt(Math.round(f), 0)) + '×';
 }
 

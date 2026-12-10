@@ -5,8 +5,7 @@ import { useEffect, useState } from 'react';
 import { Banner, Eye, HeaderClose, Icon } from '@/components/ui';
 import { useApp } from '@/lib/store';
 
-// Apple prijava traži Apple Developer nalog (99 USD godišnje). Uključi kad bude podešena u Supabase-u.
-const APPLE_ENABLED = false;
+// Dugmad za Google i Apple se prikazuju samo kad je taj način prijave uključen u Supabase-u.
 
 export default function Prijava() {
   const { api, me, toast, refresh } = useApp();
@@ -14,6 +13,9 @@ export default function Prijava() {
   const [email, setEmail] = useState('');
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
+  const [prov, setProv] = useState<{ google: boolean; apple: boolean } | null>(null);
+  useEffect(() => { api.providers().then(setProv); }, [api]);
+  useEffect(() => { const m = sessionStorage.getItem('odoka.loginError'); if (m) { sessionStorage.removeItem('odoka.loginError'); setErr(m); } }, []);
   const valid = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim());
 
   useEffect(() => { if (me && !me.is_anon) router.replace('/nalog/'); }, [me, router]);
@@ -41,14 +43,16 @@ export default function Prijava() {
         <Eye size={84} style={{ position: 'absolute', right: 20, bottom: 28, transform: 'rotate(6deg)' }} />
       </Banner>
       <div className="side">
+        {(prov?.google || prov?.apple) && <>
         <div className="stack" style={{ gap: 10, margin: '20px 20px 0' }}>
-          <button onClick={() => oauth('google')} className="btn" style={{ height: 52, border: '2px solid var(--ink)', background: 'var(--card)', color: 'var(--ink)', fontFamily: 'var(--body)', fontWeight: 700, fontSize: 16 }}><Icon.google />Nastavi preko Google-a</button>
-          {APPLE_ENABLED && <button onClick={() => oauth('apple')} className="btn" style={{ height: 52, border: '2px solid var(--ink)', background: 'var(--ink)', color: 'var(--card)', fontFamily: 'var(--body)', fontWeight: 700, fontSize: 16 }}><Icon.apple />Nastavi preko Apple-a</button>}
+          {prov?.google && <button onClick={() => oauth('google')} className="btn" style={{ height: 52, border: '2px solid var(--ink)', background: 'var(--card)', color: 'var(--ink)', fontFamily: 'var(--body)', fontWeight: 700, fontSize: 16 }}><Icon.google />Nastavi preko Google-a</button>}
+          {prov?.apple && <button onClick={() => oauth('apple')} className="btn" style={{ height: 52, border: '2px solid var(--ink)', background: 'var(--ink)', color: 'var(--card)', fontFamily: 'var(--body)', fontWeight: 700, fontSize: 16 }}><Icon.apple />Nastavi preko Apple-a</button>}
         </div>
         <div className="mute" style={{ display: 'flex', alignItems: 'center', gap: 12, margin: '18px 20px 0', fontSize: 13, fontWeight: 600 }}>
           <span className="grow" style={{ height: 1, background: '#CFC6B6' }} />ili imejlom<span className="grow" style={{ height: 1, background: '#CFC6B6' }} />
         </div>
-        <form onSubmit={sendLink} className="card-bold" style={{ margin: '14px 20px 0', padding: '14px 18px 16px' }}>
+        </>}
+        <form onSubmit={sendLink} className="card-bold" style={{ margin: prov?.google || prov?.apple ? '14px 20px 0' : '20px 20px 0', padding: '14px 18px 16px' }}>
           <label htmlFor="imejl" className="field-label">Tvoja imejl adresa</label>
           <input id="imejl" type="email" inputMode="email" autoComplete="email" placeholder="ime@primer.rs" value={email} onChange={(e) => { setEmail(e.target.value); setErr(null); }} className="field" />
           {err ? <p className="field-err" role="alert">{err}</p> : <p className="mute" style={{ margin: '10px 0 0', fontSize: 13, lineHeight: 1.45 }}>Šaljemo ti link za prijavu. Bez lozinke, a važi i kao registracija ako nemaš nalog.</p>}

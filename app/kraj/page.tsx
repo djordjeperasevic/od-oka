@@ -94,8 +94,8 @@ function Summary({ s, seed }: { s: DaySummary; seed: string }) {
               <div key={r.question_id} style={{ height: 48, padding: '0 14px', background: 'var(--card)', border: '1px solid var(--line)', borderRadius: 14, display: 'flex', alignItems: 'center', gap: 12, fontSize: 14 }}>
                 <span className="dot" style={{ background: TIERS[r.tier].dot }} />
                 <span style={{ flex: 1, fontWeight: 600, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{r.short_title}</span>
-                <span className="mute">{TIERS[r.tier].name}</span>
-                <span style={{ minWidth: 52, textAlign: 'right', fontWeight: 700 }}>{fmtFactor(r.factor)}</span>
+                <span className="mute" style={{ whiteSpace: 'nowrap' }}>{TIERS[r.tier].name}</span>
+                <span style={{ minWidth: 52, textAlign: 'right', fontWeight: 700, whiteSpace: 'nowrap' }}>{fmtFactor(r.factor)}</span>
               </div>
             ))}
             <p className="small mute" style={{ margin: '2px 0 0' }}>Ukupno <b style={{ color: 'var(--ink)' }}>{s.points} poena</b> od 300 mogućih.</p>
@@ -108,9 +108,10 @@ function Summary({ s, seed }: { s: DaySummary; seed: string }) {
                 {s.histogram.map((h, i) => <div key={i} className="growY" style={{ flex: 1, height: `${Math.max(4, (h / max) * 100)}%`, background: i === s.my_bucket ? 'var(--accent)' : 'var(--line)', borderRadius: '4px 4px 0 0', animationDelay: `${i * 50}ms` }} />)}
               </div>
               <div style={{ position: 'relative', height: 16, marginTop: 4, fontSize: 12, color: 'var(--mute)' }}>
-                <span style={{ position: 'absolute', left: 0 }}>1×</span>
-                <span style={{ position: 'absolute', left: `${((s.my_bucket + .5) / 8) * 100}%`, transform: 'translateX(-50%)', fontWeight: 700, color: 'var(--ink)' }}>ti</span>
-                <span style={{ position: 'absolute', right: 0 }}>30×+</span>
+                {/* „ti” bi išlo preko krajnje oznake kad si u prvoj ili poslednjoj koloni */}
+                {s.my_bucket > 0 && <span style={{ position: 'absolute', left: 0 }}>1×</span>}
+                <span style={{ position: 'absolute', left: `${((s.my_bucket + .5) / s.histogram.length) * 100}%`, transform: 'translateX(-50%)', fontWeight: 700, color: 'var(--ink)' }}>ti</span>
+                {s.my_bucket < s.histogram.length - 1 && <span style={{ position: 'absolute', right: 0 }}>30×+</span>}
               </div>
             </div>
           )}

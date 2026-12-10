@@ -144,10 +144,10 @@ export class DemoApi implements Api {
     const fake = Array.from({ length: 120 }, (_, i) => dates.reduce((s, d) => s + this.fakeDayPoints(i, d), 0)).sort((a, b) => b - a);
     const mineAns = Object.values(this.s.answers).filter((a) => !a.is_replay && dates.includes(a.date));
     const myPts = mineAns.reduce((s, a) => s + a.points, 0);
-    const players = playersOn(t) * (scope === 'week' ? 2 : 1);
+    const players = playersOn(t) * (scope === 'week' ? 2 : 1) + 1; // + ti
     const top = fake.slice(0, 5).map((p, i) => ({ rank: i + 1, nickname: NAMES[i], points: p, me: false }));
     const better = fake.filter((p) => p > myPts).length;
-    return wait({ scope, players, top, me: mineAns.length ? { rank: Math.max(1, Math.round((better / fake.length) * players) + 1), points: myPts } : null });
+    return wait({ scope, players, top, me: mineAns.length ? { rank: Math.min(players, Math.max(1, Math.round((better / fake.length) * (players - 1)) + 1)), points: myPts } : null });
   }
 
   async pearls(date?: string): Promise<Pearls> {
@@ -206,6 +206,7 @@ export class DemoApi implements Api {
     this.save(); return this.me();
   }
   async signInEmail(email: string) { this.s.isAnon = false; this.s.email = email; this.save(); await wait(0); }
+  async providers() { return { google: true, apple: false }; }
   async signInOAuth(provider: 'google' | 'apple') { this.s.isAnon = false; this.s.email = provider === 'google' ? 'igrac@gmail.com' : 'igrac@icloud.com'; this.save(); location.href = '/?prijava=1'; }
   async signOut() { this.s.isAnon = true; this.s.email = null; this.s.plus = false; this.save(); }
   async deleteAccount() { localStorage.removeItem(KEY); this.load(); }

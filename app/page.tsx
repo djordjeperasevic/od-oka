@@ -24,12 +24,17 @@ function Game() {
 
   // prvi dolazak → kratko uputstvo
   useEffect(() => {
-    if (!dan && !localStorage.getItem('odoka.intro')) { localStorage.setItem('odoka.intro', '1'); router.replace('/kako-se-igra/?prvi=1'); }
-  }, [dan, router]);
+    if (!dan && !params.get('prijava') && !localStorage.getItem('odoka.intro')) { localStorage.setItem('odoka.intro', '1'); router.replace('/kako-se-igra/?prvi=1'); }
+  }, [dan, params, router]);
 
+  // povratak sa linka za prijavu (sam link obrađuje api.init pre nego što se pojavi „me”)
   useEffect(() => {
-    if (params.get('prijava')) { toast('Prijavljen si. Rezultati su sačuvani na nalogu.'); router.replace('/'); }
-  }, [params, router, toast]);
+    if (!params.get('prijava') || !me) return;
+    const fail = sessionStorage.getItem('odoka.loginError');
+    if (fail) { router.replace('/prijava/'); return; }
+    if (!me.is_anon) toast('Prijava je uspela. Rezultati su sačuvani na nalogu.');
+    router.replace('/');
+  }, [params, me, router, toast]);
 
   // pozivnica u ligu otvorena pre prijave
   useEffect(() => {

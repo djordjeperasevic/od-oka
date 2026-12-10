@@ -4,7 +4,7 @@
     <p style="margin:0;font-weight:800;font-size:22px">Od oka</p>
     <h1 style="margin:18px 0 8px;font-size:28px;line-height:1.1">Tvoj link za prijavu</h1>
     <p style="margin:0 0 22px;font-size:15px;line-height:1.5;color:#5E5A52">Klikni na dugme i vraćaš se u igru, prijavljen, sa sačuvanim rezultatima. Link važi 15 minuta.</p>
-    <a href="{{ .ConfirmationURL }}" style="display:block;text-align:center;background:#1D1F24;color:#FFFDF8;text-decoration:none;font-weight:800;font-size:18px;padding:16px;border-radius:999px">Uđi u Od oka</a>
+    <a href="{{ .SiteURL }}/?prijava=1&amp;token_hash={{ .TokenHash }}&amp;type=email" style="display:block;text-align:center;background:#1D1F24;color:#FFFDF8;text-decoration:none;font-weight:800;font-size:18px;padding:16px;border-radius:999px">Uđi u Od oka</a>
     <p style="margin:22px 0 0;font-size:13px;line-height:1.5;color:#5E5A52">Nisi tražio ovaj link? Samo ignoriši poruku, ništa se neće desiti.</p>
   </div>
 </div>

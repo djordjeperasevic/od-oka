@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { Banner, ErrorBox, Icon, Loading, Logo, MenuButton, Rings } from '@/components/ui';
 import { EMOJIS, PEARL_KINDS, pick, type EmojiKey } from '@/lib/content';
 import { shortDate } from '@/lib/date';
-import { fmt, fmtShort } from '@/lib/format';
+import { fmt, fmtFactor, fmtShort } from '@/lib/format';
 import { useApp, useData } from '@/lib/store';
 import type { Pearl } from '@/lib/api/types';
 
@@ -110,7 +110,7 @@ function PearlCard({ p: init }: { p: Pearl }) {
       <span className="tag" style={{ background: k.color, transform: `rotate(${p.kind === 'over' ? -2 : 2}deg)` }}>{k.title}</span>
       <div style={{ marginTop: 6, display: 'flex', alignItems: 'baseline', gap: 8, flexWrap: 'wrap' }}>
         <span className="display" style={{ fontSize: 26 }}>{fmtShort(p.guess)}</span>
-        <span className="small mute">tačno: {fmtShort(p.answer)} · {fmt(p.factor)}× {k.word}</span>
+        <span className="small mute">tačno: {fmtShort(p.answer)} · {fmtFactor(p.factor)} {k.word}</span>
       </div>
       <p style={{ margin: '2px 0 0', fontSize: 13 }} className="mute">{p.short_title} ({p.unit})</p>
       <p style={{ margin: '2px 0 0', fontSize: 14, fontStyle: 'italic' }}>{pick(k.jokes, p.answer_id)}</p>

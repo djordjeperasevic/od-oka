@@ -4,7 +4,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useState } from 'react';
 import { Banner, ErrorBox, HeaderBack, Icon, Loading, Toggle } from '@/components/ui';
 import { PERIOD_LABEL } from '@/lib/content';
-import { fmt, fmtShort, plural } from '@/lib/format';
+import { fmt, fmtFactor, fmtShort, plural } from '@/lib/format';
 import { useApp, useData } from '@/lib/store';
 import type { LeagueDetail } from '@/lib/api/types';
 
@@ -31,6 +31,7 @@ function Liga() {
   const [scope, setScope] = useState<'period' | 'today' | 'all'>('period');
   const { data: l, err, reload } = useData((a) => (id ? a.league(id, scope) : Promise.resolve(null)), [id, scope]);
   const [settings, setSettings] = useState(false);
+  useEffect(() => { if (!id && !kod) router.replace('/lige/'); }, [id, kod, router]);
 
   if (kod) return <Loading h={500} />;
   if (err) return <ErrorBox msg={err} />;
@@ -87,7 +88,7 @@ function Liga() {
             </div>
             <div style={{ marginTop: 8, display: 'flex', alignItems: 'baseline', gap: 8, flexWrap: 'wrap' }}>
               <span className="display" style={{ fontSize: 24 }}>{fmtShort(l.pearl.guess)}</span>
-              <span className="mute small">tačno: {fmtShort(l.pearl.answer)} · {fmt(l.pearl.factor)}× {l.pearl.direction > 0 ? 'previše' : 'premalo'}</span>
+              <span className="mute small">tačno: {fmtShort(l.pearl.answer)} · {fmtFactor(l.pearl.factor)} {l.pearl.direction > 0 ? 'previše' : 'premalo'}</span>
             </div>
             <p style={{ margin: '6px 0 0', fontSize: 14, lineHeight: 1.4 }}><b>{l.pearl.nickname}</b> na pitanju „{l.pearl.short_title}”.</p>
           </div>

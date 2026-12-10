@@ -3,14 +3,72 @@ import type { Api, Me } from './types';
 
 const CLAIM_KEY = 'odoka.claim';
 
+/** Supabase greške na srpskom */
+function authError(m: string): string {
+  if (/rate|too many|security purposes/i.test(m)) return 'Previše pokušaja. Probaj ponovo za minut.';
+  if (/not authorized|not allowed/i.test(m)) return 'Slanje mejla na ovu adresu još nije uključeno. Probaj kasnije ili se prijavi drugom adresom.';
+  if (/provider is not enabled|unsupported provider/i.test(m)) return 'Ovaj način prijave još nije uključen.';
+  if (/invalid.*email|email.*invalid/i.test(m)) return 'Imejl adresa nije ispravna.';
+  if (/signups? not allowed/i.test(m)) return 'Nove registracije su trenutno isključene.';
+  return 'Prijava nije uspela: ' + m;
+}
+
 export class SupabaseApi implements Api {
   readonly demo = false;
   private sb: SupabaseClient;
 
   constructor(url: string, key: string) {
     this.sb = createClient(url, key, {
-      auth: { flowType: 'pkce', persistSession: true, detectSessionInUrl: true, autoRefreshToken: true },
+      // Link iz mejla obrađujemo sami u init(), pre bilo čega drugog (vidi handleAuthRedirect)
+      auth: { flowType: 'pkce', persistSession: true, detectSessionInUrl: false, autoRefreshToken: true },
     });
+    this.url = url; this.key = key;
+  }
+  private url: string;
+  private key: string;
+
+  /**
+   * Povratak sa linka za prijavu. Podržava:
+   *  - ?token_hash=…&type=email  (naš šablon mejla; radi i kad se link otvori u drugom pregledaču, npr. u Gmail aplikaciji)
+   *  - ?code=…                   (PKCE, podrazumevani Supabase šablon i Google; radi samo u istom pregledaču)
+   *  - ?error_description=… ili #error_description=…  (istekao ili već iskorišćen link)
+   * Posle obrade parametri se brišu iz adrese.
+   */
+  private async handleAuthRedirect(): Promise<void> {
+    const u = new URL(location.href);
+    const hash = new URLSearchParams(u.hash.replace(/^#/, ''));
+    const q = (k: string) => u.searchParams.get(k) ?? hash.get(k);
+    const tokenHash = q('token_hash'), type = q('type'), code = q('code'), errDesc = q('error_description');
+    if (!tokenHash && !code && !errDesc) return;
+    const clean = () => {
+      for (const k of ['token_hash', 'type', 'code', 'error', 'error_code', 'error_description']) u.searchParams.delete(k);
+      history.replaceState(history.state, '', u.pathname + (u.search || '') );
+    };
+    try {
+      if (errDesc) throw new Error(errDesc);
+      if (tokenHash) {
+        const { error } = await this.sb.auth.verifyOtp({ token_hash: tokenHash, type: (type as 'email' | 'signup' | 'magiclink') || 'email' });
+        if (error) throw error;
+      } else if (code) {
+        const { error } = await this.sb.auth.exchangeCodeForSession(code);
+        if (error) throw error;
+      }
+    } catch (e) {
+      const m = String((e as Error).message || e);
+      sessionStorage.setItem('odoka.loginError',
+        /expired|invalid|not found|already/i.test(m) ? 'Link za prijavu je istekao ili je već iskorišćen. Zatraži novi.'
+        : /code verifier|code_verifier|flow state/i.test(m) ? 'Link je otvoren u drugom pregledaču. Otvori ga u pregledaču u kom igraš ili zatraži novi.'
+        : 'Prijava nije uspela: ' + m);
+    } finally { clean(); }
+  }
+
+  /** Koji načini prijave su uključeni u Supabase-u (da ne nudimo dugme koje ne radi) */
+  async providers(): Promise<{ google: boolean; apple: boolean }> {
+    try {
+      const r = await fetch(this.url + '/auth/v1/settings', { headers: { apikey: this.key } });
+      const s = await r.json();
+      return { google: !!s?.external?.google, apple: !!s?.external?.apple };
+    } catch { return { google: false, apple: false }; }
   }
 
   private async rpc<T>(fn: string, args?: Record<string, unknown>): Promise<T> {
@@ -20,6 +78,7 @@ export class SupabaseApi implements Api {
   }
 
   async init(): Promise<Me> {
+    await this.handleAuthRedirect();
     const { data } = await this.sb.auth.getSession();
     if (!data.session) {
       const { error } = await this.sb.auth.signInAnonymously();
@@ -62,13 +121,13 @@ export class SupabaseApi implements Api {
   async signInEmail(email: string) {
     await this.rememberDevice();
     const { error } = await this.sb.auth.signInWithOtp({ email, options: { emailRedirectTo: location.origin + '/?prijava=1' } });
-    if (error) throw new Error(error.message.includes('rate') ? 'Previše pokušaja. Probaj ponovo za minut.' : error.message);
+    if (error) throw new Error(authError(error.message));
   }
 
   async signInOAuth(provider: 'google' | 'apple') {
     await this.rememberDevice();
     const { error } = await this.sb.auth.signInWithOAuth({ provider, options: { redirectTo: location.origin + '/?prijava=1' } });
-    if (error) throw new Error(error.message);
+    if (error) throw new Error(authError(error.message));
   }
 
   async signOut() {

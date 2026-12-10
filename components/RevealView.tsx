@@ -32,7 +32,7 @@ function NumberLine({ guess, answer, color }: { guess: number; answer: number; c
   let hi = Math.ceil(Math.log10(Math.max(guess, answer)) + 0.3);
   while (hi - lo < 3) { if ((hi - lo) % 2) lo--; else hi++; }
   const pos = (v: number) => Math.min(96, Math.max(4, ((Math.log10(v) - lo) / (hi - lo)) * 100));
-  const step = hi - lo > 6 ? Math.ceil((hi - lo) / 5) : 1;
+  const step = hi - lo > 4 ? Math.ceil((hi - lo) / 4) : 1; // najviše 5 oznaka, da se ne preklapaju na uskom ekranu
   const ticks: number[] = []; for (let e = lo; e <= hi; e += step) ticks.push(e);
   const g = pos(guess), a = pos(answer);
   const label = (e: number) => fmtShort(Math.pow(10, e));
@@ -41,17 +41,16 @@ function NumberLine({ guess, answer, color }: { guess: number; answer: number; c
       <div style={{ position: 'relative', height: 70 }}>
         <div style={{ position: 'absolute', left: `${Math.min(g, a)}%`, width: `${Math.abs(g - a)}%`, top: 52, height: 10, background: color, borderRadius: 5, transition: 'all .8s' }} />
         <div style={{ position: 'absolute', left: 0, right: 0, top: 56, height: 2, background: 'var(--ink)', opacity: .25 }} />
-        <div style={{ position: 'absolute', left: `${a}%`, top: 22, transform: 'translateX(-50%)', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-          <span style={{ fontSize: 12, fontWeight: 700, padding: '3px 8px', borderRadius: 999, background: 'var(--green)', color: '#fff', whiteSpace: 'nowrap' }}>Tačno: {fmtShort(answer)}</span>
-          <span style={{ width: 2, height: 10, background: 'var(--green)' }} />
-        </div>
-        <div className="slide-x" style={{ position: 'absolute', left: `${g}%`, top: 0, transform: 'translateX(-50%)', display: 'flex', flexDirection: 'column', alignItems: 'center', zIndex: 1 }}>
-          <span style={{ fontSize: 12, fontWeight: 700, padding: '3px 8px', borderRadius: 999, background: 'var(--ink)', color: '#fff', whiteSpace: 'nowrap' }}>Ti: {fmtShort(guess)}</span>
-          <span style={{ width: 2, height: 22, background: 'var(--ink)' }} />
+        {/* Crtica stoji tačno na vrednosti, a natpis se pomera unutra kod ivica, da ne izađe van ekrana */}
+        <span style={{ position: 'absolute', left: `${a}%`, top: 42, width: 2, height: 10, marginLeft: -1, background: 'var(--green)' }} />
+        <span style={{ position: 'absolute', left: `${a}%`, top: 22, transform: `translateX(-${a}%)`, fontSize: 12, fontWeight: 700, padding: '3px 8px', borderRadius: 999, background: 'var(--green)', color: '#fff', whiteSpace: 'nowrap', zIndex: 2 }}>Tačno: {fmtShort(answer)}</span>
+        <div className="slide-x" style={{ position: 'absolute', left: `${g}%`, top: 0, width: 0, height: 52, zIndex: 1 }}>
+          <span style={{ position: 'absolute', left: -1, top: 20, width: 2, height: 32, background: 'var(--ink)' }} />
+          <span style={{ position: 'absolute', left: 0, top: 0, transform: `translateX(-${g}%)`, fontSize: 12, fontWeight: 700, padding: '3px 8px', borderRadius: 999, background: 'var(--ink)', color: '#fff', whiteSpace: 'nowrap' }}>Ti: {fmtShort(guess)}</span>
         </div>
       </div>
       <div style={{ position: 'relative', height: 16, marginTop: 4, fontSize: 12, color: 'var(--mute)' }}>
-        {ticks.map((e) => <span key={e} style={{ position: 'absolute', left: `${pos(Math.pow(10, e))}%`, transform: 'translateX(-50%)', whiteSpace: 'nowrap' }}>{label(e)}</span>)}
+        {ticks.map((e) => { const x = pos(Math.pow(10, e)); return <span key={e} style={{ position: 'absolute', left: `${x}%`, transform: `translateX(-${x}%)`, whiteSpace: 'nowrap' }}>{label(e)}</span>; })}
       </div>
     </div>
   );
