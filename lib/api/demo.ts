@@ -37,6 +37,12 @@ function pointsOf(f: number) {
 /** Promašaj izmišljenog igrača i na pitanju q */
 function fakeFactor(i: number, qid: string) { const r = rng(qid + ':' + i); return Math.exp(Math.abs(normal(r)) * (1.0 + (i % 7) * 0.12)); }
 const FAKE_N = 400;
+/** Grupa procene po log10(procena/tačno): 0 = 100× manje … 4 = pogodak … 8 = 100× više */
+export function spreadBucket(guess: number, answer: number) {
+  const l = Math.log10(guess / answer);
+  if (l <= -2) return 0; if (l <= -1) return 1; if (l <= -0.4771) return 2; if (l < -0.1761) return 3;
+  if (l <= 0.1761) return 4; if (l < 0.4771) return 5; if (l < 1) return 6; if (l < 2) return 7; return 8;
+}
 function playersOn(date: string) { return 1800 + Math.floor(rng('n' + date)() * 1400); }
 const wait = <T,>(v: T) => new Promise<T>((r) => setTimeout(() => r(v), 120));
 
@@ -109,8 +115,14 @@ export class DemoApi implements Api {
   async reveal(qid: string): Promise<Reveal | null> {
     const a = this.s.answers[qid]; const q = this.q(qid);
     if (!a || !q) return wait(null);
-    let worse = 0; for (let i = 0; i < FAKE_N; i++) if (fakeFactor(i, qid) > a.factor) worse++;
-    return wait({ question_id: qid, position: q.position, play_date: q.date, question: q.question, short_title: q.short_title, unit: q.unit, answer: q.answer, steps: q.steps, source: q.source || null, guess: a.guess, factor: a.factor, direction: a.direction, points: a.points, tier: a.tier, is_replay: a.is_replay, percentile: Math.round((100 * worse) / FAKE_N), players: playersOn(q.date) });
+    let worse = 0; const spread = Array(9).fill(0);
+    for (let i = 0; i < FAKE_N; i++) {
+      const f = fakeFactor(i, qid); if (f > a.factor) worse++;
+      const dir = rng('d' + qid + i)() < 0.55 ? -1 : 1;
+      spread[spreadBucket(q.answer * Math.pow(f, dir), q.answer)]++;
+    }
+    const scale = playersOn(q.date) / FAKE_N;
+    return wait({ question_id: qid, position: q.position, play_date: q.date, question: q.question, short_title: q.short_title, unit: q.unit, answer: q.answer, steps: q.steps, source: q.source || null, guess: a.guess, factor: a.factor, direction: a.direction, points: a.points, tier: a.tier, is_replay: a.is_replay, percentile: Math.round((100 * worse) / FAKE_N), players: playersOn(q.date), spread: spread.map((n) => Math.round(n * scale)), my_spread: spreadBucket(a.guess, q.answer) });
   }
 
   async daySummary(date?: string): Promise<DaySummary | null> {

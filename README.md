@@ -17,7 +17,7 @@ Bez Supabase ključeva sajt radi u **demo režimu**: sve se čuva u pregledaču,
 
 ### 1. Supabase projekat
 1. Napravi projekat na [supabase.com](https://supabase.com) — region **Frankfurt (eu-central-1)**, zbog GDPR-a i brzine.
-2. **SQL Editor** → nalepi i pokreni `supabase/migrations/0001_init.sql`.
+2. **SQL Editor** → nalepi i pokreni `supabase/migrations/0001_init.sql`, pa `0002_raspodela_procena.sql` (grafikon „Kako su svi pogađali”).
 3. U istom editoru podesi prvi dan igre (dan #1), pa pokreni `supabase/seed.sql`:
    ```sql
    update app_config set launch_date = '2026-12-15';
@@ -92,7 +92,7 @@ Stripe ne radi sa firmama iz Srbije; realne opcije su Paddle ili Lemon Squeezy (
 
 Logika igre (poeni, ocene, procenat igrača, rang, biseri, lige, prebacivanje rezultata sa uređaja na nalog) je u SQL funkcijama u `supabase/migrations/0001_init.sql`. Tačan odgovor nikad ne stiže u pregledač pre nego što igrač pogodi.
 
-**Poeni:** 1× = 100, 2× = 85, 10× = 50, 100× i više = 0. **Ocene:** Pogodak do 1,5×, Tu negde do 3×, Promašio stanicu do 10×, Ode u Surčin preko 10×.
+**Poeni:** 1× = 100, 2× = 85, 10× = 50, 100× i više = 0. **Ocene:** Pogodak do 1,5×, Blizu do 3×, Promašaj do 10×, Daleko preko 10×. Uz svaku ide lik („Ovako procenjuje Tetka sa Fejsbuka: …”), ali nikad sam: prvo jasan rezultat, pa lik kao objašnjenje.
 
 ## Još nije urađeno
 - Prava naplata (vidi gore).

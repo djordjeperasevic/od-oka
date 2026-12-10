@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { TIERS, QUESTION_JOKES, missSentence, pick, stampOf } from '@/lib/content';
+import { TIERS, missSentence, questionJoke } from '@/lib/content';
 import { fmt, fmtShort } from '@/lib/format';
 import type { Reveal } from '@/lib/api/types';
 import { Icon, Logo, MenuButton } from './ui';
@@ -56,9 +56,43 @@ function NumberLine({ guess, answer, color }: { guess: number; answer: number; c
   );
 }
 
+const SPREAD_TIER = [3, 3, 2, 1, 0, 1, 2, 3, 3] as const;
+
+/** „Kako su svi pogađali”: procene svih igrača, od mnogo manje do mnogo više od tačnog. */
+function Spread({ spread, mine, players, replay }: { spread: number[]; mine: number; players: number; replay: boolean }) {
+  const max = Math.max(...spread, 1);
+  const total = spread.reduce((a, b) => a + b, 0) || 1;
+  const low = spread.slice(0, 4).reduce((a, b) => a + b, 0), high = spread.slice(5).reduce((a, b) => a + b, 0);
+  const pct = (n: number) => Math.round((100 * n) / total);
+  return (
+    <div className="card" style={{ marginTop: 18, padding: '12px 16px 10px' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 14 }}>
+        <span style={{ fontWeight: 700 }}>Kako su svi pogađali</span>
+        <span className="mute">{fmt(players)} {players === 1 ? 'igrač' : 'igrača'}{replay ? ' tog dana' : ''}</span>
+      </div>
+      <div style={{ display: 'flex', alignItems: 'flex-end', gap: 5, height: 84, marginTop: 10 }} role="img"
+        aria-label={`${pct(low)}% igrača je potcenilo, ${pct(spread[4])}% je pogodilo (do 1,5×), ${pct(high)}% je precenilo`}>
+        {spread.map((n, i) => (
+          <div key={i} style={{ flex: 1, height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', alignItems: 'center', gap: 3 }}>
+            {i === mine && <span style={{ fontSize: 11, fontWeight: 800, lineHeight: 1 }}>ti</span>}
+            <div className="growY" style={{ width: '100%', height: `${Math.max(5, (n / max) * 64)}px`, borderRadius: '4px 4px 0 0', animationDelay: `${i * 45}ms`,
+              background: TIERS[SPREAD_TIER[i]].dot, opacity: i === mine ? 1 : .32, boxShadow: i === mine ? '0 0 0 2px var(--ink)' : 'none' }} />
+          </div>
+        ))}
+      </div>
+      <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 4, fontSize: 12, color: 'var(--mute)' }}>
+        <span>← premalo</span><span style={{ fontWeight: 700, color: 'var(--ink)' }}>tačno</span><span>previše →</span>
+      </div>
+      <p className="small mute" style={{ margin: '8px 0 0' }}>
+        Potcenilo <b style={{ color: 'var(--ink)' }}>{pct(low)}%</b> · pogodilo <b style={{ color: 'var(--ink)' }}>{pct(spread[4])}%</b> · precenilo <b style={{ color: 'var(--ink)' }}>{pct(high)}%</b>
+      </p>
+    </div>
+  );
+}
+
 export default function RevealView({ r, seed, isLast, onNext }: { r: Reveal; seed: string; isLast: boolean; onNext: () => void }) {
   const t = TIERS[r.tier];
-  const joke = pick(QUESTION_JOKES[r.tier], seed + r.question_id);
+  const joke = questionJoke(r.tier, seed + r.question_id);
   const s = missSentence(r.factor, r.direction);
   const count = useCountUp(r.answer);
   const dim = t.ink === '#1D1F24' ? 'rgba(29,31,36,.18)' : 'rgba(255,253,248,.3)';
@@ -88,7 +122,7 @@ export default function RevealView({ r, seed, isLast, onNext }: { r: Reveal; see
             <div style={{ fontSize: 12, color: '#CFC6B6' }}>{r.unit}</div>
           </div>
         </div>
-        <span className="stamp stamp-in r-stamp" style={{ color: stampColor, ['--rot' as string]: '-3deg' }}>{stampOf(r.tier, r.factor, r.direction)}</span>
+        <span className="stamp stamp-in r-stamp" style={{ color: stampColor, ['--rot' as string]: '-3deg' }}>{t.stamp}</span>
         <p className="r-txt" style={{ marginTop: 14 }}>{s.pre}<b>{s.bold}</b>{s.post}</p>
         <p className="r-txt" style={{ marginTop: 6, fontStyle: 'italic' }}>{joke}</p>
       </div>
@@ -102,6 +136,9 @@ export default function RevealView({ r, seed, isLast, onNext }: { r: Reveal; see
             Pitanje ti nosi <b style={{ color: 'var(--ink)' }}>{r.points} {r.points === 1 ? 'poen' : 'poena'}</b>.
           </p>
           <NumberLine guess={r.guess} answer={r.answer} color={lineColor} />
+          {r.spread && r.spread.length === 9 && r.my_spread !== undefined && r.players > 1 && (
+            <Spread spread={r.spread} mine={r.my_spread} players={r.players} replay={r.is_replay} />
+          )}
           <div className="card" style={{ marginTop: 18 }}>
             <p style={{ margin: '0 0 10px', fontWeight: 700, fontSize: 15 }}>Kako se računa</p>
             <div className="stack" style={{ gap: 9, fontSize: 14, lineHeight: 1.4 }}>

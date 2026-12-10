@@ -56,6 +56,9 @@ export interface Reveal {
   is_replay: boolean;
   percentile: number | null;
   players: number;
+  /** Raspodela procena svih igrača (9 grupa, od „100× manje” do „100× više”). Nema je dok se ne pokrene migracija 0002. */
+  spread?: number[];
+  my_spread?: number;
 }
 
 export interface DaySummary {

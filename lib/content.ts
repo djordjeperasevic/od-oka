@@ -3,10 +3,10 @@
 export type Tier = 0 | 1 | 2 | 3;
 
 export const TIERS = [
-  { name: 'Pogodak', stamp: 'Pogodak!', range: 'promašaj do 1,5×', color: '#2E7D4F', dot: '#2E7D4F', banner: '#2E7D4F', ink: '#FFFDF8' },
-  { name: 'Tu negde', stamp: 'Tu negde!', range: 'od 1,5× do 3×', color: '#E6B325', dot: '#E6B325', banner: '#F3C64B', ink: '#1D1F24' },
-  { name: 'Dobar red veličine', stamp: 'Dobar red veličine!', range: 'od 3× do 10×', color: '#E07B2A', dot: '#E07B2A', banner: '#E07B2A', ink: '#1D1F24' },
-  { name: 'Promašena nula', stamp: 'Promašena nula!', range: 'preko 10×', color: '#C4401F', dot: '#C4401F', banner: '#C4401F', ink: '#FFFDF8' },
+  { name: 'Pogodak', who: 'Inženjer', stamp: 'Pogodak!', range: 'promašaj do 1,5×', color: '#2E7D4F', dot: '#2E7D4F', banner: '#2E7D4F', ink: '#FFFDF8' },
+  { name: 'Blizu', who: 'Majstor od oka', stamp: 'Blizu!', range: 'od 1,5× do 3×', color: '#E6B325', dot: '#E6B325', banner: '#F3C64B', ink: '#1D1F24' },
+  { name: 'Promašaj', who: 'Komšija stručnjak', stamp: 'Promašaj!', range: 'od 3× do 10×', color: '#E07B2A', dot: '#E07B2A', banner: '#E07B2A', ink: '#1D1F24' },
+  { name: 'Daleko', who: 'Tetka sa Fejsbuka', stamp: 'Daleko!', range: 'preko 10×', color: '#C4401F', dot: '#C4401F', banner: '#C4401F', ink: '#FFFDF8' },
 ] as const;
 
 export function tierOf(factor: number): Tier {
@@ -16,39 +16,46 @@ export function tierOf(factor: number): Tier {
   return 3;
 }
 
-const ZERO_WORDS = ['', 'jedna', 'dve', 'tri', 'četiri', 'pet', 'šest', 'sedam', 'osam', 'devet'];
-
-/** Natpis na pečatu posle pitanja. Za promašaj preko 10× kaže tačno koliko nula fali ili je višak. */
-export function stampOf(tier: Tier, factor: number, direction: number): string {
-  if (tier !== 3) return TIERS[tier].stamp;
-  const n = Math.max(1, Math.floor(Math.log10(factor)));
-  if (n === 1) return direction > 0 ? 'Nula viška!' : 'Fali jedna nula!';
-  const w = ZERO_WORDS[n] ?? String(n);
-  const few = n < 5;
-  const cap = w.charAt(0).toUpperCase() + w.slice(1);
-  return direction > 0 ? `${cap} ${few ? 'nule' : 'nula'} viška!` : `${few ? 'Fale' : 'Fali'} ${w} ${few ? 'nule' : 'nula'}!`;
-}
-
+// Prvo jasan rezultat (Pogodak / Blizu / Promašaj / Daleko), pa lik kao objašnjenje:
+// „Ovako procenjuje Tetka sa Fejsbuka: pročitala negde, podelila odmah, proverila nikad.”
+// Lik se nikad ne pojavljuje sam, uvek uz „ovako procenjuje” / „procenjivao si kao”.
 export const QUESTION_JOKES: string[][] = [
-  ['Ovo bi Fermi potpisao.', 'Računica od oka, rezultat kao sa vage.', 'Ni sa kalkulatorom ne bi bilo bliže.', 'Mirno možeš da kažeš da si znao.', 'Brojke su te danas slušale.'],
-  ['Dovoljno blizu da kažeš „pa to sam i rekao”.', 'Na pijaci bi ti ovo priznali.', 'Jedna pretpostavka je malo lutala, ostale su držale pravac.', 'Za procenu od oka, ovo je odlična brojka.', 'Fermi bi klimnuo glavom.'],
-  ['Broj cifara je dobar, same cifre još nisu.', 'Okvir je pogođen. U računici ispod vidi koji je korak pobegao.', 'Pravac dobar, adresa pogrešna.', 'Ovo je i dalje procena sa kojom može da se radi.', 'Između tebe i pogotka stoji jedna pretpostavka.'],
-  ['Jedna pretpostavka je povukla ceo broj sa sobom.', 'Pogrešan red veličine, pravi entuzijazam.', 'Hrabro. Netačno, ali hrabro.', 'Ovaj odgovor ide pravo u bisere dana.', 'Pogledaj računicu ispod: tačno se vidi gde je nula iskočila.'],
+  ['meri dvaput, procenjuje jednom.', 'kalkulator nosi samo za ukras.', 'ne kaže „otprilike” ni kad bi smeo.', 'ima rezervni metar i u kolima.', 'brojke ga slušaju.'],
+  ['ne meri, nego zna. Otprilike.', '„biće to to, gazda”, i skoro bude.', 'metar mu stoji u kutiji, nije mu ni trebao.', 'malo omaši, ali se sve uklopi.', 'na pijaci bi mu ovo priznali.'],
+  ['zna o čemu priča, samo ne i koliko.', 'sa terase zvuči vrlo ubedljivo.', 'broj cifara pogodi, same cifre ne.', 'ima mišljenje o svemu, a pola je tačno.', 'pravac dobar, adresa pogrešna.'],
+  ['pročitala negde, podelila odmah, proverila nikad.', 'piše broj sa puno samopouzdanja.', 'čula je od jedne žene da je baš tako.', 'nule dodaje i briše po osećaju.', 'kaže „to svi znaju”, a ne zna niko.'],
 ];
 
+/** Rečenica ispod pečata: lik uvek dolazi sa objašnjenjem. */
+export function questionJoke(tier: Tier, seed: string): string {
+  return `Ovako procenjuje ${TIERS[tier].who}: ${pick(QUESTION_JOKES[tier], seed)}`;
+}
+
 export const DAY_TITLES = [
-  'U rašlje',
-  'Kao majstor: rekao sutra, došao prekosutra',
-  'Kao „stižem za 5 minuta”, a stigao za pola sata',
-  'Zvao desetoro na slavu, došlo 150',
+  'Danas si procenjivao kao Inženjer',
+  'Danas si procenjivao kao Majstor od oka',
+  'Danas si procenjivao kao Komšija stručnjak',
+  'Danas si procenjivao kao Tetka sa Fejsbuka',
 ];
 
 export const DAY_JOKES: string[][] = [
-  ['U proseku si promašio manje od 1,5×. To se zove osećaj za brojke.', 'Danas si procenjivao kao da imaš vagu u oku.', 'Ovakav dan se deli bez objašnjenja.', 'Bliže od ovoga se ne procenjuje, samo meri.', 'Fermi bi ti danas dao da vodiš čas.'],
-  ['U proseku si bio unutar 3× od tačnog. Za procenu od oka, to je dobro.', 'Pretpostavke su držale pravac, samo su malo zaokruživale.', 'Ovo je rezultat kojim se mirno hvališ za ručkom.', 'Dovoljno blizu da tvoje „otprilike” ima težinu.', 'Još jedna preciznija pretpostavka i bio bi u dlaku.'],
-  ['U proseku si promašio između 3× i 10×. Broj cifara je tvoj, same cifre nisu.', 'Okvir je bio dobar. Sutra proveri svaki korak računice.', 'Pogledaj računice: obično jedan korak napravi najveću razliku.', 'Znao si o koliko cifara se radi. To je pola posla.', 'Solidna osnova. Sutra samo stegni pretpostavke.'],
-  ['U proseku si promašio više od 10×, odnosno za celu nulu.', 'Danas je bar jedna nula otišla svojim putem.', 'Računice tačno pokazuju gde je nula iskočila.', 'Bar su biseri dana dobili materijal.', 'Ponoć donosi nova pitanja i čist list.'],
+  ['Ovo se ne procenjuje, ovo se meri.', 'Sva tri pitanja kao po nacrtu.', 'Danas te ni kalkulator ne bi ispravio.', 'Ovakav dan se deli bez objašnjenja.', 'Komšije će te zvati da im proceniš kuhinju.'],
+  ['Nisi merio, ali si znao.', 'Rekao si „otprilike” i bio u pravu.', 'Ovo je rezultat kojim se mirno hvališ za ručkom.', 'Još jedna preciznija pretpostavka i bio bi pogodak.', 'Majstorski, od oka, bez metra.'],
+  ['Zvučalo je ubedljivo, a bilo je otprilike.', 'Znao si o koliko cifara se radi. To je pola posla.', 'Imao si mišljenje o svemu, a pola je bilo tačno.', 'Sutra proveri računice pre nego što objasniš celoj zgradi.', 'Sutra samo stegni jednu pretpostavku.'],
+  ['Danas je bar jedna nula otišla svojim putem.', 'Brojke su danas išle po principu „čula sam negde”.', 'Podeli rezultat, ali uz napomenu „nisam proverila”.', 'Bar su biseri dana dobili materijal.', 'Ponoć donosi nova pitanja i čist list.'],
 ];
+
+const DAY_FACTS = [
+  'U proseku si promašio manje od 1,5×.',
+  'U proseku si bio unutar 3× od tačnog.',
+  'U proseku si promašio između 3× i 10×.',
+  'U proseku si promašio više od 10×, za celu nulu ili više.',
+];
+
+/** Rečenica ispod titule dana: prvo jasna činjenica, pa fora. */
+export function dayJoke(tier: Tier, seed: string): string {
+  return `${DAY_FACTS[tier]} ${pick(DAY_JOKES[tier], seed)}`;
+}
 
 export const PEARL_KINDS = {
   over: {
