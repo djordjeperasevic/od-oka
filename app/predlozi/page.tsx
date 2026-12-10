@@ -36,7 +36,7 @@ export default function Predlozi() {
       </Banner>
       <div className="side">
         <div style={{ position: 'relative', margin: '18px 20px 0', border: '2px solid var(--ink)', borderRadius: 22, boxShadow: '4px 4px 0 var(--ink)', padding: '16px 16px 20px', overflow: 'hidden', backgroundColor: 'var(--card)', backgroundImage: 'repeating-linear-gradient(rgba(31,95,191,0) 0 23px, rgba(31,95,191,.16) 23px 24px), repeating-linear-gradient(90deg, rgba(31,95,191,0) 0 23px, rgba(31,95,191,.16) 23px 24px)' }}>
-          <span className="display" style={{ display: 'inline-block', padding: '3px 10px', background: 'var(--yellow)', border: '2px solid var(--ink)', borderRadius: 6, transform: 'rotate(-1.5deg)', fontSize: 17 }}>Stiglo ovih dana</span>
+          <span className="display" style={{ display: 'inline-block', padding: '3px 10px', background: 'var(--yellow)', border: '2px solid var(--ink)', borderRadius: 6, transform: 'rotate(-1.5deg)', fontSize: 17 }}>Na primer</span>
           {SAMPLES.map(([t, who, rot], i) => (
             <div key={i} style={{ transform: `rotate(${rot}deg)` }}>
               <p style={{ margin: `${i ? 14 : 16}px 0 0`, fontFamily: 'var(--hand)', fontWeight: 600, fontSize: 25, lineHeight: 1.12, color: 'var(--blue)' }}>{t}</p>

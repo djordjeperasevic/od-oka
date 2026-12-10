@@ -182,6 +182,7 @@ export interface Api {
   updateProfile(p: { nickname?: string; public_leaderboard?: boolean; email_reminder?: boolean }): Promise<Me>;
   signInEmail(email: string): Promise<void>;
   signInOAuth(provider: 'google' | 'apple'): Promise<void>;
+  providers(): Promise<{ google: boolean; apple: boolean }>;
   signOut(): Promise<void>;
   deleteAccount(): Promise<void>;
   exportData(): Promise<unknown>;

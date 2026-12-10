@@ -3,7 +3,7 @@ import TextPage from '@/components/TextPage';
 export default function Uslovi() {
   return (
     <TextPage title="Uslovi korišćenja">
-      <p className="mute small">Nacrt — pre lansiranja proveriti sa pravnikom.</p>
+      {/* Nacrt: pre lansiranja proveriti sa pravnikom. */}
       <h3>Igra</h3>
       <p>Od oka je besplatna dnevna igra procene. Svako može da igra bez naloga. Rezultati bez naloga čuvaju se samo u tvom pregledaču.</p>
       <h3>Pošteno igranje</h3>

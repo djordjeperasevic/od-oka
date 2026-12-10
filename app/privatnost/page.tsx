@@ -3,7 +3,7 @@ import TextPage from '@/components/TextPage';
 export default function Privatnost() {
   return (
     <TextPage title="Privatnost">
-      <p className="mute small">Nacrt — pre lansiranja proveriti sa pravnikom (ZZPL i GDPR).</p>
+      {/* Nacrt: pre lansiranja proveriti sa pravnikom (ZZPL i GDPR). */}
       <h3>Šta čuvamo</h3>
       <p>Tvoje procene, poene, nadimak i podešavanja. Ako napraviš nalog, i imejl adresu. Ništa drugo ne tražimo.</p>
       <h3>Ko šta vidi</h3>

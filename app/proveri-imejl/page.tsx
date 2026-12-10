@@ -1,6 +1,6 @@
 'use client';
 import Link from 'next/link';
-import { useSearchParams } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useState } from 'react';
 import { Banner, HeaderBack } from '@/components/ui';
 import { useApp } from '@/lib/store';
@@ -10,7 +10,9 @@ export default function Page() { return <Suspense><Proveri /></Suspense>; }
 function Proveri() {
   const email = useSearchParams().get('email') ?? '';
   const { api, toast } = useApp();
+  const router = useRouter();
   const [left, setLeft] = useState(60);
+  useEffect(() => { if (!email) router.replace('/prijava/'); }, [email, router]);
   useEffect(() => { if (left <= 0) return; const t = setTimeout(() => setLeft(left - 1), 1000); return () => clearTimeout(t); }, [left]);
   async function resend() {
     try { await api.signInEmail(email); toast('Poslali smo novi link.'); setLeft(60); } catch (e) { toast((e as Error).message); }

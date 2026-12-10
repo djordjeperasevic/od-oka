@@ -45,9 +45,24 @@ export function formatGuessInput(next: string, prev: string, kind: InputKind, ca
   const caretInTail = c > head.length;
   const fromEnd = s.length - c;
 
-  // Otkucana tačka = decimalni zarez (telefon često nudi samo tačku)
-  if (kind === 'insert' && s.length === prev.length + 1 && s[c - 1] === '.' && c <= head.length) {
-    head = head.slice(0, c - 1) + ',' + head.slice(c);
+  // Otkucana tačka: prva je decimalni zarez (telefon često nudi samo tačku: „2.5” → „2,5”).
+  // Ako zarez već postoji i iza njega su tačno 3 cifre, igrač kuca hiljade („1.000.000”):
+  // taj zarez postaje tačka hiljada, a nova tačka se ne računa. Inače se druga tačka odbacuje.
+  // Isto važi i za zarez otkucan posle „1,000” → „1.000,”.
+  if (kind === 'insert' && s.length === prev.length + 1 && (s[c - 1] === '.' || s[c - 1] === ',') && c <= head.length) {
+    const typed = s[c - 1];
+    const without = head.slice(0, c - 1) + head.slice(c);
+    const ci = without.indexOf(',');
+    const atEnd = c - 1 >= without.length;
+    if (ci < 0) {
+      if (typed === '.') head = head.slice(0, c - 1) + ',' + head.slice(c);
+    } else if (atEnd && without.slice(ci + 1).replace(/\D/g, '').length === 3) {
+      head = without.replace(',', '') + (typed === ',' ? ',' : '');
+      if (typed === '.') c -= 1;
+    } else {
+      head = without;
+      c -= 1;
+    }
   }
   // Nalepljeno „2.5” ili „0.75” — jedna tačka koja nije grupa od 3 cifre = decimala
   if (kind === 'paste' && !head.includes(',') && /^\d*\.(\d{1,2}|\d{4,})$/.test(head)) {
