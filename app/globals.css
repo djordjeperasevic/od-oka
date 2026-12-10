@@ -160,8 +160,9 @@ input, textarea { font: inherit; }
 
 /* desktop: baner levo kao velika naslovna ploča, sadržaj desno */
 @media (min-width: 960px) {
-  body { padding: 32px; }
-  .app { max-width: 1180px; min-height: calc(100dvh - 64px); overflow: clip; }
+  /* pozadina iste boje kao kartica: sadržaj ne „pluta” u sivom okviru */
+  body { padding: 32px; background: var(--paper); }
+  .app { max-width: 1180px; min-height: calc(100dvh - 64px); overflow: clip; border-radius: 0; box-shadow: none; }
   .split { flex-direction: row; align-items: flex-start; }
   .split > .banner {
     flex: 0 0 54%; display: flex; flex-direction: column; justify-content: center;
