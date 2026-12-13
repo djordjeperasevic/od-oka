@@ -26,9 +26,41 @@ export class SupabaseApi implements Api {
       auth: { flowType: 'implicit', persistSession: true, detectSessionInUrl: false, autoRefreshToken: true },
     });
     this.url = url; this.key = key;
+    // Pamtimo poslednju sesiju i u memoriji. Ako je pregledač izgubi iz skladišta (iOS Safari to ume,
+    // npr. kad počisti podatke sajta ili kad je skladište blokirano), vraćamo je umesto da igrač
+    // odjednom postane „neprijavljen” usred igre.
+    // Samo gostujuću sesiju: prijavljeni nalog posle odjave (i u drugom tabu) ne vraćamo.
+    this.sb.auth.onAuthStateChange((_event, session) => {
+      this.lastSession = session?.user?.is_anonymous
+        ? { access_token: session.access_token, refresh_token: session.refresh_token }
+        : session ? null : this.lastSession;
+    });
   }
   private url: string;
   private key: string;
+  private lastSession: { access_token: string; refresh_token: string } | null = null;
+  private signingOut = false;
+  private ensuring: Promise<void> | null = null;
+
+  /**
+   * Gost uvek mora imati sesiju. Ako je nema (izgubljena iz skladišta), prvo pokušaj da vratiš
+   * poslednju poznatu (isti igrač, isti odgovori), a tek onda napravi novog gosta.
+   */
+  private ensureSession(): Promise<void> {
+    if (!this.ensuring) {
+      this.ensuring = (async () => {
+        const { data } = await this.sb.auth.getSession();
+        if (data.session) return;
+        if (this.lastSession) {
+          const { data, error } = await this.sb.auth.setSession(this.lastSession);
+          if (!error && data.session) return;
+        }
+        const { error } = await this.sb.auth.signInAnonymously();
+        if (error) throw new Error('Ne mogu da pokrenem igru: ' + error.message);
+      })().finally(() => { this.ensuring = null; });
+    }
+    return this.ensuring;
+  }
 
   /**
    * Povratak sa linka za prijavu. Podržava:
@@ -80,18 +112,20 @@ export class SupabaseApi implements Api {
   }
 
   private async rpc<T>(fn: string, args?: Record<string, unknown>): Promise<T> {
-    const { data, error } = await this.sb.rpc(fn, args);
+    if (!this.signingOut) await this.ensureSession();
+    let { data, error } = await this.sb.rpc(fn, args);
+    if (error && /Nisi prijavljen/.test(error.message) && !this.signingOut) {
+      // sesija je nestala između provere i poziva: obnovi je i probaj još jednom
+      await this.ensureSession();
+      ({ data, error } = await this.sb.rpc(fn, args));
+    }
     if (error) throw new Error(error.message);
     return data as T;
   }
 
   async init(): Promise<Me> {
     await this.handleAuthRedirect();
-    const { data } = await this.sb.auth.getSession();
-    if (!data.session) {
-      const { error } = await this.sb.auth.signInAnonymously();
-      if (error) throw new Error('Ne mogu da pokrenem igru: ' + error.message);
-    }
+    await this.ensureSession();
     // posle prijave: prebaci rezultate sa ovog uređaja na nalog
     const pending = localStorage.getItem(CLAIM_KEY);
     if (pending) {
@@ -138,15 +172,22 @@ export class SupabaseApi implements Api {
     if (error) throw new Error(authError(error.message));
   }
 
-  async signOut() {
-    await this.sb.auth.signOut();
-    await this.sb.auth.signInAnonymously();
+  /** Namerna odjava: zaboravi staru sesiju i odmah napravi novog gosta. */
+  private async freshGuest(scope: 'global' | 'local') {
+    this.signingOut = true;
+    try {
+      await this.sb.auth.signOut({ scope });
+      this.lastSession = null;
+      const { error } = await this.sb.auth.signInAnonymously();
+      if (error) throw new Error('Ne mogu da pokrenem igru: ' + error.message);
+    } finally { this.signingOut = false; }
   }
+
+  async signOut() { await this.freshGuest('global'); }
 
   async deleteAccount() {
     await this.rpc('delete_me');
-    await this.sb.auth.signOut({ scope: 'local' });
-    await this.sb.auth.signInAnonymously();
+    await this.freshGuest('local');
   }
 
   exportData() { return this.rpc<unknown>('export_my_data'); }
