@@ -63,7 +63,7 @@ export default function Lige() {
         )}
 
         <div className="dashed" style={{ margin: '16px 20px 0' }}>
-          <b>Besplatno:</b> jedna liga do 10 ljudi. Sa <Link href="/plus/" style={{ fontWeight: 700, textDecoration: 'underline' }}>Od oka+</Link> neograničeno liga i do 100 ljudi u svakoj.
+          <b>Besplatno:</b> koliko god liga hoćeš, do 100 ljudi u svakoj.
         </div>
         <p className="h2" style={{ margin: '22px 20px 8px' }}>Uđi u ligu</p>
         <form onSubmit={join} className="card" style={{ margin: '0 20px' }}>

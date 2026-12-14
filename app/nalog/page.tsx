@@ -47,10 +47,6 @@ export default function Nalog() {
           </div>
           {err ? <p className="field-err">{err}</p> : <p className="mute small" style={{ margin: '8px 0 0' }}>Ovo vide drugi igrači. Imejl ne vidi niko.</p>}
         </form>
-        <div className="card" style={{ margin: '18px 20px 0', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
-          <div><p className="mute" style={{ margin: 0, fontSize: 12, fontWeight: 700 }}>Paket</p><p style={{ margin: '2px 0 0', fontWeight: 700, fontSize: 16 }}>{me.is_plus ? 'Od oka+' : 'Besplatni'}</p></div>
-          {!me.is_plus && <Link href="/plus/" style={{ height: 44, padding: '0 16px', borderRadius: 999, background: 'var(--accent)', color: '#fff', font: '800 15px var(--display)', display: 'flex', alignItems: 'center' }}>Probaj Od oka+</Link>}
-        </div>
         <p className="h2" style={{ margin: '22px 20px 8px' }}>Podešavanja</p>
         <div className="card rows" style={{ margin: '0 20px', padding: 0 }}>
           <label style={{ minHeight: 56, padding: '0 16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, fontSize: 15, fontWeight: 600 }}>

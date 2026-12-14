@@ -80,7 +80,7 @@ export class DemoApi implements Api {
     const pts = days.map((d) => this.myDay(d).reduce((s, [, a]) => s + a.points, 0));
     return wait({
       id: this.s.userId, nickname: this.s.nickname, public_leaderboard: this.s.public, email_reminder: this.s.reminder,
-      is_plus: this.s.plus, plus_until: null, is_anon: this.s.isAnon, email: this.s.email, device_secret: 'demo', created_at: this.s.created,
+      is_plus: true, plus_until: null, is_anon: this.s.isAnon, email: this.s.email, device_secret: 'demo', created_at: this.s.created,
       first_play: days.sort()[0] ?? null, streak: this.streak(), avg_points: pts.length ? Math.round(pts.reduce((a, b) => a + b, 0) / pts.length) : 0,
       leagues: this.s.leagues.length, today: this.today(), day_number: this.dayNumber(this.today()),
     });
@@ -101,8 +101,6 @@ export class DemoApi implements Api {
     if (q.date < t) {
       replay = true;
       if (this.s.isAnon) throw new Error('Arhiva je samo za prijavljene igrače.');
-      const yFree = q.date === addDays(t, -1) && !this.myDay(q.date).some(([, a]) => !a.is_replay);
-      if (!this.s.plus && !yFree) throw new Error('Ovaj dan je deo arhive Od oka+.');
     }
     if (!this.s.answers[qid]) {
       const f = Math.max(guess / q.answer, q.answer / guess);
@@ -190,7 +188,7 @@ export class DemoApi implements Api {
       days.push({ date: d, day_number: this.dayNumber(d), has_questions: d >= this.s.launch, answered: mine.length, tier: geo ? tierOf(geo) : null });
     }
     const y = addDays(t, -1);
-    return wait({ year, month, today: t, launch_date: this.s.launch, is_plus: this.s.plus, is_anon: this.s.isAnon, yesterday_free: !this.s.isAnon && !this.s.plus && !this.myDay(y).some(([, a]) => !a.is_replay), days });
+    return wait({ year, month, today: t, launch_date: this.s.launch, is_plus: true, is_anon: this.s.isAnon, yesterday_free: false && !this.myDay(y).some(([, a]) => !a.is_replay), days });
   }
 
   async stats(): Promise<Stats> {
@@ -253,7 +251,7 @@ export class DemoApi implements Api {
 
   async createLeague(p: { name: string; period: Period; include_before: boolean; show_pearls: boolean }) {
     if (this.s.isAnon) throw new Error('Za lige ti treba nalog.');
-    if (!this.s.plus && this.s.leagues.some((l) => l.owner)) throw new Error('Besplatno možeš da imaš jednu ligu. Sa Od oka+ neograničeno.');
+    
     const words = ['MIRIJEVO', 'KARABURMA', 'DORCOL', 'ZVEZDARA', 'BANJICA', 'VRACAR', 'ZEMUN', 'LIMAN'];
     const code = words[Math.floor(Math.random() * words.length)] + (1 + Math.floor(Math.random() * 98));
     const l: DemoLeague = { id: 'l' + Date.now(), name: p.name.trim(), code, period: p.period, include_before: p.include_before, show_pearls: p.show_pearls, owner: true, created: this.today(), members: NAMES.slice(2, 5) };
