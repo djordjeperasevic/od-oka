@@ -71,9 +71,9 @@ Predlozi igrača stižu u tabelu `suggestions` (Supabase → Table Editor).
 
 ## Sve je besplatno
 
-Za sada nema pretplate: arhiva i lige su besplatne za sve (`0003_sve_besplatno.sql` pravi da `is_plus()` uvek vraća `true`). Gost mora da napravi nalog da bi igrao arhivu. Stranica `/plus/` samo preusmerava na arhivu.
+Za sada nema pretplate: arhiva i lige su besplatne za sve (`0003_sve_besplatno.sql` pravi da `is_plus()` uvek vraća `true`). Gost mora da napravi nalog da bi igrao arhivu. Stranica `/plus/` je obrisana (stari linkovi preusmeravaju na arhivu preko `vercel.json`).
 
-Ako se naplata ikad vrati: ponovo pokreni `is_plus` iz `0001_init.sql` i vrati UI iz istorije gita. Stripe ne radi sa firmama iz Srbije; realne opcije su Paddle ili Lemon Squeezy.
+Ako se naplata ikad vrati: ponovo pokreni `is_plus` iz `0001_init.sql` i vrati UI iz istorije gita (`git show dc3eb1b^:app/plus/page.tsx`). Stripe ne radi sa firmama iz Srbije; realne opcije su Paddle ili Lemon Squeezy.
 
 ## Šta gde živi
 
@@ -83,7 +83,7 @@ Ako se naplata ikad vrati: ponovo pokreni `is_plus` iz `0001_init.sql` i vrati U
 | `/kraj/` | Kraj dana i deljenje |
 | `/rang/` | Rang lista i biseri |
 | `/kako-se-igra/`, `/o-igri/` | Uputstvo, „Šta je ovo, bre?” |
-| `/arhiva/`, `/statistika/`, `/plus/` | Arhiva, statistika, pretplata |
+| `/arhiva/`, `/statistika/` | Arhiva, statistika |
 | `/meni/`, `/prijava/`, `/proveri-imejl/`, `/nalog/` | Meni i nalog |
 | `/lige/`, `/lige/nova/`, `/liga/?id=…` | Privatne lige (`/liga/?kod=…` je link za ulazak) |
 | `/predlozi/`, `/uslovi/`, `/privatnost/` | Predlog pitanja, pravne stranice |

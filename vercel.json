@@ -1,0 +1,6 @@
+{
+  "redirects": [
+    { "source": "/plus", "destination": "/arhiva/", "permanent": false },
+    { "source": "/plus/", "destination": "/arhiva/", "permanent": false }
+  ]
+}
