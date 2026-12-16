@@ -156,12 +156,13 @@ input, textarea { font: inherit; }
 @media (prefers-reduced-motion: reduce) { .menu-bg, .menu-panel { animation: none; } }
 
 /* blokovi koji se prikazuju samo na desktopu (≥960px) ili samo ispod toga */
-.desk-only { display: none; }
+.desk-only, .desk-nav { display: none; }
 
 /* desktop: baner levo kao velika naslovna ploča, sadržaj desno */
 @media (min-width: 960px) {
-  body { padding: 32px; }
-  .app { max-width: 1180px; min-height: calc(100dvh - 64px); overflow: clip; }
+  /* pozadina iste boje kao kartica: sadržaj ne „pluta” u sivom okviru */
+  body { padding: 32px; background: var(--paper); }
+  .app { max-width: 1180px; min-height: calc(100dvh - 64px); overflow: clip; border-radius: 0; box-shadow: none; }
   .split { flex-direction: row; align-items: flex-start; }
   .split > .banner {
     flex: 0 0 54%; display: flex; flex-direction: column; justify-content: center;
@@ -186,6 +187,13 @@ input, textarea { font: inherit; }
   .menu-bg { padding-top: 46px; }
 
   .desk-only { display: block; }
+  /* navigacija gore desno, u visini zaglavlja banera */
+  .desk-nav { display: flex; align-items: center; gap: 2px; position: absolute; top: 28px; right: 40px; z-index: 3; }
+  .desk-nav-a { height: 36px; padding: 0 12px; border-radius: 999px; display: flex; align-items: center; font-size: 14px; font-weight: 600; color: var(--mute); white-space: nowrap; }
+  .desk-nav-a:hover { color: var(--ink); background: rgba(29,31,36,.06); }
+  .desk-nav-a.on { color: var(--ink); background: var(--card); box-shadow: 0 0 0 1px var(--line); }
+  .desk-nav-acct { height: 36px; margin-left: 8px; padding: 0 16px; border-radius: 999px; display: flex; align-items: center; background: var(--ink); color: var(--card); font-size: 14px; font-weight: 700; white-space: nowrap; }
+  .split > .side { padding-top: 76px !important; }
   .mob-only { display: none; }
   /* Kako se igra: ocene idu u baner, da desna kolona stane na ekran bez skrolovanja */
   .how-banner-tiers { margin-top: 30px; max-width: min(400px, calc(100% - 64px)); }
@@ -193,13 +201,17 @@ input, textarea { font: inherit; }
   .how-steps { padding-top: 0 !important; }
   .how-cta { padding-bottom: 0 !important; }
 }
+@media (min-width: 960px) and (max-width: 1199px) {
+  .desk-nav-a.wide { display: none; }
+}
 
 /* desktop sa nižim ekranom (laptop): manji okvir oko kartice, da stranice koje skoro staju ne skroluju bez potrebe */
 @media (min-width: 960px) and (max-height: 900px) {
-  body { padding: 16px 32px; }
-  .app { min-height: calc(100dvh - 32px); }
-  .split > .banner { top: 30px; min-height: calc(100dvh - 60px); }
-  .split > .side { padding-top: 26px; padding-bottom: 22px; }
-  .split > .side.side-pad { padding-top: 26px; padding-bottom: 22px; }
-  .menu-bg { padding-top: 30px; }
+  body { padding: 12px 32px; }
+  .app { min-height: calc(100dvh - 24px); }
+  .split > .banner { top: 26px; min-height: calc(100dvh - 52px); }
+  .split > .side, .split > .side.side-pad { padding-bottom: 10px; }
+  .split > .side { padding-top: 58px !important; }
+  .desk-nav { top: 18px; }
+  .menu-bg { padding-top: 26px; }
 }

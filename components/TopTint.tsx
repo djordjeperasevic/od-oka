@@ -7,8 +7,8 @@ const PAPER = '#F1ECE3';
 /**
  * Boji vrh telefona (iza sata i baterije) bojom banera sa trenutnog ekrana.
  * Safari na iOS 26 ignoriše <meta name="theme-color"> i uzima boju pozadine
- * <body>, pa na telefonu menjamo i jedno i drugo. Na desktopu body ostaje bež
- * okvir oko kartice.
+ * <body>, pa na telefonu menjamo i jedno i drugo. Na većim ekranima body zadržava
+ * boju iz CSS-a.
  */
 export default function TopTint() {
   const path = usePathname();
