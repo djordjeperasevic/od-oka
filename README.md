@@ -17,7 +17,7 @@ Bez Supabase ključeva sajt radi u **demo režimu**: sve se čuva u pregledaču,
 
 ### 1. Supabase projekat
 1. Napravi projekat na [supabase.com](https://supabase.com) — region **Frankfurt (eu-central-1)**, zbog GDPR-a i brzine.
-2. **SQL Editor** → nalepi i pokreni `supabase/migrations/0001_init.sql`, pa `0002_raspodela_procena.sql` (grafikon „Kako su svi pogađali”).
+2. **SQL Editor** → nalepi i pokreni `supabase/migrations/0001_init.sql`, pa `0002_raspodela_procena.sql` (grafikon „Kako su svi pogađali”) i `0003_sve_besplatno.sql` (sve je besplatno, bez pretplate).
 3. U istom editoru podesi prvi dan igre (dan #1), pa pokreni `supabase/seed.sql`:
    ```sql
    update app_config set launch_date = '2026-12-15';
@@ -69,13 +69,11 @@ Pa pokreni novi `seed.sql` u Supabase SQL editoru. Postojeći dani se ažuriraju
 
 Predlozi igrača stižu u tabelu `suggestions` (Supabase → Table Editor).
 
-## Pretplata (Od oka+)
+## Sve je besplatno
 
-Naplata još nije uključena: dugme „Pretplati se” javlja da naplata stiže uskoro. Pretplatu ručno daješ ovako:
-```sql
-update profiles set plus_until = now() + interval '1 month' where id = '<id korisnika>';
-```
-Stripe ne radi sa firmama iz Srbije; realne opcije su Paddle ili Lemon Squeezy (oni su prodavac umesto tebe i rešavaju PDV). Kad izabereš, dodaje se webhook koji postavlja `plus_until`.
+Za sada nema pretplate: arhiva i lige su besplatne za sve (`0003_sve_besplatno.sql` pravi da `is_plus()` uvek vraća `true`). Gost mora da napravi nalog da bi igrao arhivu. Stranica `/plus/` je obrisana (stari linkovi preusmeravaju na arhivu preko `vercel.json`).
+
+Ako se naplata ikad vrati: ponovo pokreni `is_plus` iz `0001_init.sql` i vrati UI iz istorije gita (`git show dc3eb1b^:app/plus/page.tsx`). Stripe ne radi sa firmama iz Srbije; realne opcije su Paddle ili Lemon Squeezy.
 
 ## Šta gde živi
 
@@ -85,7 +83,7 @@ Stripe ne radi sa firmama iz Srbije; realne opcije su Paddle ili Lemon Squeezy (
 | `/kraj/` | Kraj dana i deljenje |
 | `/rang/` | Rang lista i biseri |
 | `/kako-se-igra/`, `/o-igri/` | Uputstvo, „Šta je ovo, bre?” |
-| `/arhiva/`, `/statistika/`, `/plus/` | Arhiva, statistika, pretplata |
+| `/arhiva/`, `/statistika/` | Arhiva, statistika |
 | `/meni/`, `/prijava/`, `/proveri-imejl/`, `/nalog/` | Meni i nalog |
 | `/lige/`, `/lige/nova/`, `/liga/?id=…` | Privatne lige (`/liga/?kod=…` je link za ulazak) |
 | `/predlozi/`, `/uslovi/`, `/privatnost/` | Predlog pitanja, pravne stranice |

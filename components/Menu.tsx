@@ -41,16 +41,6 @@ export function MenuContent({ onClose }: { onClose?: () => void }) {
         <ListRow href="/statistika/" icon={ic('trend')} label="Moja statistika" />
         <ListRow href="/kako-se-igra/" icon={ic('help')} label="Kako se igra" />
       </nav>
-      {!me?.is_plus && (
-        <Link href="/plus/" style={{ margin: '12px 20px 0', background: 'var(--yellow)', border: '2px solid var(--ink)', borderRadius: 20, padding: '13px 16px', boxShadow: '4px 4px 0 var(--ink)', display: 'flex', alignItems: 'center', gap: 12 }}>
-          <Eye size={40} sw={4} style={{ flex: 'none' }} />
-          <span className="grow">
-            <span className="display" style={{ display: 'block', fontSize: 19 }}>Od oka<span style={{ color: 'var(--accent)' }}>+</span></span>
-            <span style={{ display: 'block', fontSize: 13, lineHeight: 1.35 }}>Cela arhiva, privatne lige, bez reklama.</span>
-          </span>
-          <Icon.chev size={18} />
-        </Link>
-      )}
       <div className="grow" style={{ minHeight: onClose ? 16 : 20 }} />
       <div className="mute" style={{ margin: '0 20px', padding: '12px 0 10px', borderTop: '1px solid var(--line)', display: 'flex', alignItems: 'center', gap: 8, fontSize: 13 }}>
         <Icon.clock size={15} color="#5E5A52" sw={2.2} />Nova pitanja za <Countdown />

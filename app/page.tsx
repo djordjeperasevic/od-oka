@@ -59,9 +59,7 @@ function Game() {
   if (!day.questions.length) return <NoQuestions />;
 
   if (replay && !reveal) {
-    const yesterday = day.date === addDays(day.today, -1);
-    if (me.is_anon) return <Locked title="Arhiva je za prijavljene" text="Napravi besplatan nalog i jučerašnja repriza ti je na račun kuće." href="/prijava/" cta="Napravi nalog" />;
-    if (!me.is_plus && !yesterday) return <Locked title={`Dan od ${longDate(day.date)} je u arhivi`} text="Ceo arhiv je deo pretplate Od oka+. Današnja pitanja su uvek besplatna." href="/plus/" cta="Otključaj arhivu" />;
+    if (me.is_anon) return <Locked title="Arhiva je za prijavljene" text="Napravi besplatan nalog i igraj svaki propušteni dan. Sve je besplatno." href="/prijava/" cta="Napravi nalog" />;
   }
 
   const next = day.questions.find((q) => !q.answered);
