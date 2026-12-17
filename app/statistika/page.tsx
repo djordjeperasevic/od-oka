@@ -68,7 +68,7 @@ export default function Statistika() {
           <div style={{ margin: '22px 20px 28px', background: 'var(--ink)', color: 'var(--card)', borderRadius: 20, padding: '16px 18px' }}>
             <p style={{ margin: 0, fontWeight: 700, fontSize: 16 }}>Igraš bez naloga</p>
             <p style={{ margin: '4px 0 12px', fontSize: 14, lineHeight: 1.45, color: '#E8E2D6' }}>Statistika se čuva samo na ovom uređaju. Napravi nalog da je ne izgubiš i da je vidiš i na računaru.</p>
-            <Link href="/prijava/" style={{ height: 46, borderRadius: 999, background: 'var(--yellow)', color: 'var(--ink)', fontWeight: 700, fontSize: 15, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>Napravi nalog</Link>
+            <Link href="/prijava/" style={{ height: 46, borderRadius: 999, background: 'var(--yellow)', color: 'var(--ink)', fontWeight: 700, fontSize: 15, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>Prijavi se ili napravi nalog</Link>
           </div>
         ) : <div style={{ height: 28 }} />}
       </div>

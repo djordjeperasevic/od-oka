@@ -69,7 +69,7 @@ export default function Rang() {
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px 12px', margin: '10px 0 12px', fontSize: 13, fontWeight: 700 }}>
               {['Napredak na svim uređajima', 'Istorija odgovora', 'Besplatna repriza jučerašnjeg dana'].map((t) => <span key={t} style={{ display: 'flex', alignItems: 'center', gap: 5 }}><Icon.check size={14} />{t}</span>)}
             </div>
-            <Link href="/prijava/" style={{ height: 46, borderRadius: 999, background: 'var(--ink)', color: 'var(--card)', fontWeight: 700, fontSize: 15, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>Napravi nalog, besplatno je</Link>
+            <Link href="/prijava/" style={{ height: 46, borderRadius: 999, background: 'var(--ink)', color: 'var(--card)', fontWeight: 700, fontSize: 15, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>Prijavi se ili napravi nalog</Link>
           </div>
         )}
 

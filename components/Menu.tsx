@@ -27,7 +27,7 @@ export function MenuContent({ onClose }: { onClose?: () => void }) {
           <span className="grow" style={{ minWidth: 0 }}>
             <span className="display" style={{ display: 'block', fontSize: 22, letterSpacing: -.5, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{me?.nickname ?? ' '}</span>
             <span style={{ display: 'block', marginTop: 2, fontSize: 13 }}>
-              {me?.is_anon ? 'Igraš bez naloga · napravi nalog' : `niz ${me?.streak ?? 0} ${me?.streak === 1 ? 'dan' : 'dana'} · prosek ${me?.avg_points ?? 0} poena`}
+              {me?.is_anon ? 'Bez naloga · prijavi se ili napravi nalog' : `niz ${me?.streak ?? 0} ${me?.streak === 1 ? 'dan' : 'dana'} · prosek ${me?.avg_points ?? 0} poena`}
             </span>
           </span>
           <Icon.chev size={18} color="#FFFDF8" />
