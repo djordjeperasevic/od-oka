@@ -184,6 +184,7 @@ export interface Api {
   stats(): Promise<Stats>;
   updateProfile(p: { nickname?: string; public_leaderboard?: boolean; email_reminder?: boolean }): Promise<Me>;
   signInEmail(email: string): Promise<void>;
+  verifyEmailCode(email: string, code: string): Promise<void>;
   signInOAuth(provider: 'google' | 'apple'): Promise<void>;
   providers(): Promise<{ google: boolean; apple: boolean }>;
   signOut(): Promise<void>;

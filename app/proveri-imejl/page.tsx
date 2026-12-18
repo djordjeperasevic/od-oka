@@ -12,10 +12,24 @@ function Proveri() {
   const { api, toast } = useApp();
   const router = useRouter();
   const [left, setLeft] = useState(60);
+  const [code, setCode] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+  const codeOk = /^\d{6,8}$/.test(code);
+  async function verify(e?: React.FormEvent) {
+    e?.preventDefault();
+    if (!codeOk || busy) return;
+    setBusy(true); setErr(null);
+    try {
+      await api.verifyEmailCode(email, code);
+      // pun povratak na početnu: init() učitava nalog i prikazuje „Prijava je uspela”
+      window.location.replace('/?prijava=1');
+    } catch (er) { setErr((er as Error).message); setBusy(false); }
+  }
   useEffect(() => { if (!email) router.replace('/prijava/'); }, [email, router]);
   useEffect(() => { if (left <= 0) return; const t = setTimeout(() => setLeft(left - 1), 1000); return () => clearTimeout(t); }, [left]);
   async function resend() {
-    try { await api.signInEmail(email); toast('Poslali smo novi link.'); setLeft(60); } catch (e) { toast((e as Error).message); }
+    try { await api.signInEmail(email); toast('Poslali smo novi kod.'); setLeft(60); } catch (e) { toast((e as Error).message); }
   }
   return (
     <div className="stack grow split">
@@ -32,15 +46,20 @@ function Proveri() {
           </svg>
         </div>
         <h1 className="display center" style={{ margin: '16px 0 0', fontSize: 36, lineHeight: 1.02, letterSpacing: -1 }}>Proveri imejl</h1>
-        <p className="center" style={{ margin: '10px 0 0', fontSize: 15, lineHeight: 1.45 }}>Poslali smo link na<br /><b>{email}</b></p>
+        <p className="center" style={{ margin: '10px 0 0', fontSize: 15, lineHeight: 1.45 }}>Poslali smo kod za prijavu na<br /><b>{email}</b></p>
       </Banner>
       <div className="side">
-        <div className="card-bold stack" style={{ margin: '22px 20px 0', padding: '16px 18px', gap: 12 }}>
-          {['Otvori poruku „Tvoj link za Od oka”.', 'Klikni na dugme u poruci. Link važi 15 minuta.', 'Vraćaš se ovde, prijavljen, sa sačuvanim rezultatima.'].map((t, i) => (
-            <div key={i} style={{ display: 'flex', gap: 12, alignItems: 'flex-start' }}><span className="num-badge">{i + 1}</span><p style={{ margin: '3px 0 0', fontSize: 15, lineHeight: 1.4 }}>{t}</p></div>
-          ))}
-        </div>
-        <p className="mute center" style={{ margin: '18px 24px 0', fontSize: 14, lineHeight: 1.45 }}>Nema poruke? Pogledaj u folderu „Promocije” ili „Spam”. Link otvori u istom pregledaču u kom igraš.</p>
+        <form onSubmit={verify} className="card-bold" style={{ margin: '22px 20px 0', padding: '14px 18px 16px' }}>
+          <label htmlFor="kod" className="field-label">Kod iz mejla</label>
+          <input id="kod" type="text" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]*" maxLength={8} placeholder="123456"
+            value={code} onChange={(e) => { setCode(e.target.value.replace(/\D/g, '').slice(0, 8)); setErr(null); }}
+            className="field" style={{ fontFamily: 'var(--mono, monospace)', fontSize: 26, letterSpacing: 6 }} />
+          {err ? <p className="field-err" role="alert">{err}</p> : <p className="mute" style={{ margin: '10px 0 0', fontSize: 13, lineHeight: 1.45 }}>Otvori poruku „Tvoj kod za Od oka” i prepiši kod ovde. Kod važi 15 minuta.</p>}
+          <div style={{ marginTop: 12, ['--accent' as string]: 'var(--blue)' }}>
+            <button type="submit" className="btn btn-dark" disabled={!codeOk || busy}>{busy ? 'Proveravam…' : 'Prijavi me'}</button>
+          </div>
+        </form>
+        <p className="mute center" style={{ margin: '16px 24px 0', fontSize: 14, lineHeight: 1.45 }}>U poruci je samo dugme, bez koda? Otvori ga u ovom pregledaču. Nema poruke? Pogledaj u „Promocije” ili „Spam”.</p>
         <div className="grow" />
         <div style={{ padding: '0 20px 20px' }}>
           <button disabled={left > 0} onClick={resend} className="btn" style={{ height: 56, border: `2px solid ${left > 0 ? '#CFC6B6' : 'var(--ink)'}`, background: 'transparent', color: left > 0 ? 'var(--mute)' : 'var(--ink)', fontFamily: 'var(--body)', fontWeight: 700, fontSize: 16, opacity: 1 }}>

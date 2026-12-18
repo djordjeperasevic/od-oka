@@ -215,6 +215,7 @@ export class DemoApi implements Api {
     if (p.email_reminder !== undefined) this.s.reminder = p.email_reminder;
     this.save(); return this.me();
   }
+  async verifyEmailCode(email: string, _code: string) { await this.signInEmail(email); }
   async signInEmail(email: string) { this.s.isAnon = false; this.s.email = email; this.save(); await wait(0); }
   async providers() { return { google: true, apple: false }; }
   async signInOAuth(provider: 'google' | 'apple') { this.s.isAnon = false; this.s.email = provider === 'google' ? 'igrac@gmail.com' : 'igrac@icloud.com'; this.save(); location.href = '/?prijava=1'; }

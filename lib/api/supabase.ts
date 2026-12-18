@@ -5,6 +5,7 @@ const CLAIM_KEY = 'odoka.claim';
 
 /** Supabase greške na srpskom */
 function authError(m: string): string {
+  if (/email rate limit/i.test(m)) return 'Trenutno ne možemo da pošaljemo još mejlova. Probaj ponovo kasnije, a ako ti je već stigao kod, upiši njega.';
   if (/rate|too many|security purposes/i.test(m)) return 'Previše pokušaja. Probaj ponovo za minut.';
   if (/not authorized|not allowed/i.test(m)) return 'Slanje mejla na ovu adresu još nije uključeno. Probaj kasnije ili se prijavi drugom adresom.';
   if (/provider is not enabled|unsupported provider/i.test(m)) return 'Ovaj način prijave još nije uključen.';
@@ -126,7 +127,12 @@ export class SupabaseApi implements Api {
   async init(): Promise<Me> {
     await this.handleAuthRedirect();
     await this.ensureSession();
-    // posle prijave: prebaci rezultate sa ovog uređaja na nalog
+    await this.claimDevice();
+    return this.me();
+  }
+
+  /** Posle prijave: prebaci rezultate sa ovog uređaja (gost) na nalog. */
+  private async claimDevice() {
     const pending = localStorage.getItem(CLAIM_KEY);
     if (pending) {
       const { data: u } = await this.sb.auth.getUser();
@@ -138,7 +144,6 @@ export class SupabaseApi implements Api {
         localStorage.removeItem(CLAIM_KEY);
       }
     }
-    return this.me();
   }
 
   me() { return this.rpc<Me>('me'); }
@@ -164,6 +169,20 @@ export class SupabaseApi implements Api {
     await this.rememberDevice();
     const { error } = await this.sb.auth.signInWithOtp({ email, options: { emailRedirectTo: location.origin + '/?prijava=1' } });
     if (error) throw new Error(authError(error.message));
+  }
+
+  /**
+   * Prijava kodom iz mejla. Radi u pregledaču u kom igrač već jeste (WhatsApp, Instagram, aplikacija
+   * sa početnog ekrana), dok link iz mejla na iPhone-u često otvori drugi pregledač, pa igrač u
+   * svom pregledaču ostaje „odjavljen”.
+   */
+  async verifyEmailCode(email: string, code: string) {
+    const { error } = await this.sb.auth.verifyOtp({ email, token: code, type: 'email' });
+    if (error) {
+      const m = error.message;
+      throw new Error(/expired|invalid|not found/i.test(m) ? 'Kod nije ispravan ili je istekao. Proveri ga ili zatraži novi.' : authError(m));
+    }
+    await this.claimDevice();
   }
 
   async signInOAuth(provider: 'google' | 'apple') {
