@@ -39,7 +39,7 @@ export default function Prijava() {
       <Banner bg="var(--blue)" style={{ paddingBottom: 30 }}>
         <HeaderClose />
         <h1 className="h1" style={{ paddingRight: 96 }}>Prijavi se</h1>
-        <p className="lead" style={{ paddingRight: 96 }}>Već imaš nalog? Upiši isti imejl i vraćaš se na svoj niz. Nemaš? Isti link ti pravi nov nalog.</p>
+        <p className="lead" style={{ paddingRight: 96 }}>Već imaš nalog? Upiši isti imejl i vraćaš se na svoj niz. Nemaš? Isti kod ti pravi nov nalog.</p>
         <Eye size={84} style={{ position: 'absolute', right: 20, bottom: 28, transform: 'rotate(6deg)' }} />
       </Banner>
       <div className="side">
@@ -55,12 +55,12 @@ export default function Prijava() {
         <form onSubmit={sendLink} className="card-bold" style={{ margin: prov?.google || prov?.apple ? '14px 20px 0' : '20px 20px 0', padding: '14px 18px 16px' }}>
           <label htmlFor="imejl" className="field-label">Tvoja imejl adresa</label>
           <input id="imejl" type="email" inputMode="email" autoComplete="email" placeholder="ime@primer.rs" value={email} onChange={(e) => { setEmail(e.target.value); setErr(null); }} className="field" />
-          {err ? <p className="field-err" role="alert">{err}</p> : <p className="mute" style={{ margin: '10px 0 0', fontSize: 13, lineHeight: 1.45 }}>Bez lozinke: šaljemo ti link za prijavu. Ako za ovu adresu još nemaš nalog, link ga pravi.</p>}
+          {err ? <p className="field-err" role="alert">{err}</p> : <p className="mute" style={{ margin: '10px 0 0', fontSize: 13, lineHeight: 1.45 }}>Bez lozinke: šaljemo ti kod za prijavu. Ako za ovu adresu još nemaš nalog, kod ga pravi.</p>}
         </form>
         <div className="dashed" style={{ margin: '16px 20px 0' }}><b>Današnji rezultat se ne gubi.</b> Sve što si odigrao na ovom uređaju prebacujemo na nalog.</div>
         <div className="grow" style={{ minHeight: 20 }} />
         <div style={{ padding: '0 20px 14px', ['--accent' as string]: 'var(--blue)' }}>
-          <button className="btn btn-dark" onClick={() => sendLink()} disabled={busy}>{busy ? 'Šaljem…' : 'Pošalji link za prijavu'}</button>
+          <button className="btn btn-dark" onClick={() => sendLink()} disabled={busy}>{busy ? 'Šaljem…' : 'Pošalji kod za prijavu'}</button>
           <p className="mute center" style={{ margin: '12px 0 0', fontSize: 12, lineHeight: 1.45 }}>Nastavkom prihvataš <Link href="/uslovi/" style={{ textDecoration: 'underline' }}>uslove korišćenja</Link> i <Link href="/privatnost/" style={{ textDecoration: 'underline' }}>politiku privatnosti</Link>.</p>
         </div>
       </div>
