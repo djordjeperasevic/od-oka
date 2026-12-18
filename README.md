@@ -30,10 +30,13 @@ Bez Supabase ključeva sajt radi u **demo režimu**: sve se čuva u pregledaču,
 - **Google:** uključi i unesi Client ID / Secret (dok nije uključen, sajt ne prikazuje dugme).
 - **Apple:** za sada isključen (traži Apple Developer nalog, 99 USD godišnje). Kad ga uključiš u Supabase-u, dugme se pojavi samo.
 - **URL Configuration (obavezno, inače link iz mejla vodi na localhost):** *Site URL* = adresa sajta (sada `https://od-oka-livid.vercel.app`, kasnije tvoj domen), a u *Redirect URLs* dodaj `https://od-oka-livid.vercel.app/**` i `http://localhost:3000/**`. Kad pređeš na svoj domen, promeni Site URL i dodaj i njega.
-- **Email Templates:** *Magic Link* i *Confirm signup* → nalepi `supabase/templates/*.html`, naslov „Tvoj link za Od oka”. Menjanje šablona traži sopstveni SMTP (vidi ispod). Prijava radi i sa podrazumevanim engleskim šablonom, u bilo kom pregledaču.
+- **Email Templates:** *Magic Link* i *Confirm signup* → nalepi `supabase/templates/*.html`, naslov „Tvoj kod za Od oka: {{ .Token }}”. Menjanje šablona traži sopstveni SMTP (vidi ispod). Dok šabloni nisu nalepljeni, mejl ima samo link (bez koda), pa prijava radi samo u pregledaču koji link otvori.
 - **Google:** dugme „Nastavi preko Google-a” se samo pojavi kad je Google uključen ovde; dok nije, vidi se samo prijava imejlom.
 - **Preporuka:** *Attack Protection → CAPTCHA* (Cloudflare Turnstile), jer anonimne prijave mogu da se zloupotrebe.
-- Za pravo slanje mejlova podesi svoj SMTP (npr. Resend) u *Authentication → SMTP*. Ugrađeni Supabase SMTP šalje samo nekoliko mejlova na sat.
+- Za pravo slanje mejlova podesi svoj SMTP u *Authentication → Emails → SMTP Settings*. Ugrađeni Supabase SMTP šalje samo 2 mejla na sat za ceo projekat (`over_email_send_rate_limit`).
+  - Bez svog domena najbrže je Gmail: na Google nalogu uključi dvostepenu verifikaciju, napravi *App password* (myaccount.google.com/apppasswords), pa u Supabase-u: Host `smtp.gmail.com`, Port `465`, Username = Gmail adresa, Password = app password, Sender email = ista Gmail adresa, Sender name `Od oka`. Gmail dozvoljava oko 500 mejlova dnevno.
+  - Kad budeš imao svoj domen, pređi na Resend ili sličan servis.
+  - Posle podešavanja SMTP-a podigni *Rate Limits → Rate limit for sending emails* (npr. na 30 na sat).
 
 ### 3. Ključevi
 Kopiraj `.env.example` u `.env.local` i upiši vrednosti iz *Project Settings → API Keys* (*Publishable key*, počinje sa `sb_publishable_`):

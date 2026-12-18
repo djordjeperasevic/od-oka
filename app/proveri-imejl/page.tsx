@@ -59,6 +59,7 @@ function Proveri() {
             <button type="submit" className="btn btn-dark" disabled={!codeOk || busy}>{busy ? 'Proveravam…' : 'Prijavi me'}</button>
           </div>
         </form>
+        <p className="mute center" style={{ margin: '16px 24px 0', fontSize: 14, lineHeight: 1.45 }}>U poruci je samo dugme, bez koda? Otvori ga u ovom pregledaču. Nema poruke? Pogledaj u „Promocije” ili „Spam”.</p>
         <div className="grow" />
         <div style={{ padding: '0 20px 20px' }}>
           <button disabled={left > 0} onClick={resend} className="btn" style={{ height: 56, border: `2px solid ${left > 0 ? '#CFC6B6' : 'var(--ink)'}`, background: 'transparent', color: left > 0 ? 'var(--mute)' : 'var(--ink)', fontFamily: 'var(--body)', fontWeight: 700, fontSize: 16, opacity: 1 }}>
